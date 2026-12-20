@@ -305,6 +305,11 @@ section{padding:74px 0;position:relative}
 .app-bonus-card p{font-size:.86rem;opacity:.92;margin-top:6px}
 .app-bonus-card .tag-in{display:inline-block;margin-top:13px;background:#e7f4e4;color:#1e7a46;
   font-weight:900;font-size:.68rem;letter-spacing:.08em;padding:5px 12px;border-radius:999px}
+.app-bonus-rows{gap:8px}
+.app-bonus-rows .app-row{padding:8px 12px;border-radius:14px}
+.app-bonus-rows .app-row .ic{flex-basis:32px;width:32px;height:32px;border-radius:10px;font-size:.95rem}
+.app-bonus-rows .app-row b{font-size:.86rem}
+.app-bonus-rows .app-row small{font-size:.74rem}
 .app-note{max-width:760px;margin:34px auto 0;text-align:center;color:var(--muted);
   font-size:1.02rem}
 .app-note strong{color:var(--red2)}
@@ -324,20 +329,20 @@ section{padding:74px 0;position:relative}
 /* ---------- bônus ---------- */
 .bonus-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:980px;margin:0 auto}
 .bonus{background:var(--paper);border:1.5px solid #ecd9bd;border-radius:var(--radius);overflow:hidden;
-  box-shadow:0 14px 34px rgba(90,36,16,.12)}
-.bonus .body{padding:26px 28px 30px}
+  box-shadow:0 14px 34px rgba(90,36,16,.12);display:flex;flex-direction:column}
+.bonus .body{padding:26px 28px 30px;flex:1;display:flex;flex-direction:column}
 .bonus .tag{color:var(--red2);font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem}
 .bonus h3{font-size:1.45rem;line-height:1.25;margin:8px 0 10px}
 .bonus p{color:var(--muted)}
 .bonus ul{list-style:none;margin:16px 0 20px;display:grid;gap:9px}
 .bonus li{display:flex;gap:10px}
 .bonus li::before{content:"✓";color:var(--red);font-weight:900}
-.bonus .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;
+.bonus .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;
   border-top:1.5px dashed #ecd9bd;padding-top:16px;font-size:.9rem;color:var(--muted);font-weight:700}
 .included{background:#e7f4e4;color:#1e7a46;font-weight:900;border-radius:999px;padding:5px 14px;
   font-size:.76rem;letter-spacing:.08em}
 .bonus-section{padding:10px 0 76px}
-.bonus-section .bonus-grid{margin-top:44px}
+.bonus-section .bonus-grid{margin-top:30px}
 .bonus-receive-title{text-align:center;font-size:clamp(1.5rem,3.2vw,2rem);margin-top:58px}
 .bonus-section .mini-grid{margin-top:30px}
 
@@ -442,7 +447,7 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
     <span>✦ Oferta especial · 80 receitas</span>
     <span>a partir de</span>
     <span class="price">R$ 10,90</span>
-    <span class="hide-s">+ 2 bônus no completo</span>
+    <span class="hide-s">+ 6 bônus no completo</span>
     <a href="#planos">Aproveitar</a>
   </div>
 </div>
@@ -464,7 +469,7 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
       <h1>Vestidinhos de bebê em crochê para <em>o momento mais lindo</em> da família</h1>
       <p class="sub">Você recebe o acesso ao <strong>mini aplicativo com 80 receitas completas do RN aos 2 anos</strong> —
         gráfico, medidas e passo a passo em fotos, direto no celular.
-        No plano completo, <strong>videoaulas + lista de fornecedores</strong> liberados no aplicativo.</p>
+        No plano completo, <strong>6 bônus liberados</strong> dentro do aplicativo.</p>
       <div class="hero-cta"><a class="btn" href="#planos">Quero as 80 receitas →</a></div>
       <div class="trust">
         <span>⚡ Acesso imediato</span><span>▣ Mini aplicativo no celular</span><span>🛡 Garantia de 7 dias</span>
@@ -535,7 +540,7 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
     <p class="heart">♥</p>
     <p class="lead">Nada de arquivo perdido no e-mail: você recebe o acesso ao <strong>mini aplicativo</strong>
       com as 80 receitas organizadas para abrir no celular — e, no <strong>plano completo</strong>,
-      os bônus já vêm liberados dentro dele.</p>
+      os 6 bônus já vêm liberados dentro dele.</p>
 
     <div class="app-art">
       <div class="phone-app">
@@ -593,20 +598,15 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
           <div class="app-status"><span>9:41</span><span class="dots">●●●</span></div>
           <div class="app-body">
             <p class="app-brand">Crochê <span>Encanto</span></p>
-            <p class="app-hello">Seus <em>bônus</em> 🎁</p>
-            <p style="color:var(--muted);font-weight:700;font-size:.92rem">Liberados dentro do
-              mini aplicativo no plano completo.</p>
-            <div class="app-bonus-card">
-              <span class="play">▶</span>
-              <h4>Videoaulas de introdução</h4>
-              <p>Aprenda os pontos do zero, por capítulos: fio certo, laçada inicial, ponto baixo e ponto alto.</p>
-              <span class="tag-in">INCLUSO NO COMPLETO</span>
-            </div>
-            <div class="app-bonus-card light">
-              <span class="play">📍</span>
-              <h4>Lista de fornecedores</h4>
-              <p>Os melhores fornecedores de linhas e materiais do Brasil, com site e WhatsApp.</p>
-              <span class="tag-in">INCLUSO NO COMPLETO</span>
+            <p class="app-hello">Seus <em>6 bônus</em> 🎁</p>
+            <p style="color:var(--muted);font-weight:700;font-size:.92rem">Liberados no plano completo.</p>
+            <div class="app-rows app-bonus-rows">
+              <div class="app-row"><span class="ic">▶</span><div><b>Videoaulas de introdução</b><small>Os pontos do zero, por capítulos</small></div></div>
+              <div class="app-row"><span class="ic">📍</span><div><b>Lista de fornecedores</b><small>Linhas e materiais mais baratos</small></div></div>
+              <div class="app-row"><span class="ic">🎀</span><div><b>Sapatinhos e faixinhas</b><small>Para combinar com o vestidinho</small></div></div>
+              <div class="app-row"><span class="ic">🎨</span><div><b>Combinações de cores</b><small>Paletas para festa e batizado</small></div></div>
+              <div class="app-row"><span class="ic">🏷️</span><div><b>Precificação e vendas</b><small>Preço certo para suas encomendas</small></div></div>
+              <div class="app-row"><span class="ic">🧺</span><div><b>Cuidados com a peça</b><small>Lavagem, secagem e como guardar</small></div></div>
             </div>
             <nav class="app-nav" aria-hidden="true">
               <span><i>⌂</i>Início</span><span><i>✿</i>Receitas</span><span class="on"><i>🎁</i>Bônus</span>
@@ -618,6 +618,7 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
     <p class="app-note">Você recebe o <strong>link de acesso</strong> logo após a compra e abre o
       mini aplicativo direto no celular, sempre que quiser crochetar.</p>
 
+    <h3 class="bonus-receive-title">No plano completo, você ainda leva 6 bônus:</h3>
     <div class="bonus-grid">
       <article class="bonus">
         <div class="bonus-head"><span class="big">▶</span><span>Dentro do mini aplicativo</span></div>
@@ -645,6 +646,66 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
             <li>Fornecedores e artesãs que vendem pelo MEI</li>
             <li>Lojas online que entregam no Brasil todo</li>
             <li>Lojas físicas por cidade + como achar no Google Maps</li>
+          </ul>
+          <div class="foot"><span>Liberado no mini aplicativo</span><span class="included">INCLUSO GRÁTIS</span></div>
+        </div>
+      </article>
+      <article class="bonus">
+        <div class="bonus-head"><span class="big">🎀</span><span>Dentro do mini aplicativo</span></div>
+        <div class="body">
+          <p class="tag">Bônus 3 · Grátis no completo</p>
+          <h3>Sapatinhos, faixinhas e touquinhas para combinar com cada vestidinho</h3>
+          <p>O conjuntinho completo deixa a peça ainda mais especial nas fotos e no enxoval.
+            Receitas rápidas, no mesmo passo a passo dos vestidos, para fazer junto com a peça.</p>
+          <ul>
+            <li>Sapatinhos combinando com a cor do vestido</li>
+            <li>Faixinhas com laço e flor para o ensaio de fotos</li>
+            <li>Touquinhas delicadas para os primeiros dias</li>
+          </ul>
+          <div class="foot"><span>Liberado no mini aplicativo</span><span class="included">INCLUSO GRÁTIS</span></div>
+        </div>
+      </article>
+      <article class="bonus">
+        <div class="bonus-head alt"><span class="big">🎨</span><span>Dentro do mini aplicativo</span></div>
+        <div class="body">
+          <p class="tag">Bônus 4 · Grátis no completo</p>
+          <h3>Guia de combinações de cores que deixam a peça linda nas fotos</h3>
+          <p>Não sabe se combina rosa com creme ou azul com branco? Paletas prontas para você
+            trocar a cor de qualquer modelo sem medo de errar.</p>
+          <ul>
+            <li>Paletas para batizado, festa e dia a dia</li>
+            <li>Cores que valorizam a foto e o tom de pele do bebê</li>
+            <li>Como trocar a cor do modelo mantendo a delicadeza</li>
+          </ul>
+          <div class="foot"><span>Liberado no mini aplicativo</span><span class="included">INCLUSO GRÁTIS</span></div>
+        </div>
+      </article>
+      <article class="bonus">
+        <div class="bonus-head"><span class="big">🏷️</span><span>Dentro do mini aplicativo</span></div>
+        <div class="body">
+          <p class="tag">Bônus 5 · Grátis no completo</p>
+          <h3>Guia de precificação para vender suas peças sem sair no prejuízo</h3>
+          <p>Peça infantil de crochê é muito procurada para enxoval e presente. Aprenda a montar
+            o preço certo, contando fio, tempo e acabamento.</p>
+          <ul>
+            <li>Como calcular o custo do fio e das horas de trabalho</li>
+            <li>Como montar o preço da encomenda sem cobrar barato demais</li>
+            <li>Como fotografar e apresentar a peça para vender</li>
+          </ul>
+          <div class="foot"><span>Liberado no mini aplicativo</span><span class="included">INCLUSO GRÁTIS</span></div>
+        </div>
+      </article>
+      <article class="bonus">
+        <div class="bonus-head alt"><span class="big">🧺</span><span>Dentro do mini aplicativo</span></div>
+        <div class="body">
+          <p class="tag">Bônus 6 · Grátis no completo</p>
+          <h3>Guia de cuidados para a peça durar e virar lembrança de família</h3>
+          <p>Vestidinho de crochê bem cuidado passa de geração em geração. Os cuidados certos
+            para a peça continuar macia, sem deformar e sem perder a cor.</p>
+          <ul>
+            <li>Como lavar e secar sem esticar nem desbotar</li>
+            <li>Como guardar a peça para durar por anos</li>
+            <li>Como entregar a encomenda embalada e cheirosa</li>
           </ul>
           <div class="foot"><span>Liberado no mini aplicativo</span><span class="included">INCLUSO GRÁTIS</span></div>
         </div>
@@ -696,9 +757,9 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
 <section id="planos">
   <div class="wrap">
     <p class="center"><span class="badge"><i></i> Oferta especial</span></p>
-    <h2 style="margin-top:20px">Escolha o seu plano<br><em>+ 2 bônus no completo</em></h2>
+    <h2 style="margin-top:20px">Escolha o seu plano<br><em>+ 6 bônus no completo</em></h2>
     <p class="lead">Tudo o que você precisa para sair do zero, dentro do mini aplicativo: os 80 modelos e,
-      no completo, as videoaulas e onde comprar a linha mais barato.</p>
+      no completo, os 6 bônus liberados dentro dele.</p>
 
     <div class="urgency">
       <span class="msg"><span class="dot"></span> Oferta termina em</span>
@@ -726,6 +787,10 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
             <li><span class="ck">✓</span>Acesso vitalício ao mini aplicativo, direto no celular</li>
             <li class="off"><span class="ck">✕</span>Bônus 1: Videoaulas de introdução</li>
             <li class="off"><span class="ck">✕</span>Bônus 2: Lista de fornecedores</li>
+            <li class="off"><span class="ck">✕</span>Bônus 3: Sapatinhos, faixinhas e touquinhas</li>
+            <li class="off"><span class="ck">✕</span>Bônus 4: Guia de combinações de cores</li>
+            <li class="off"><span class="ck">✕</span>Bônus 5: Guia de precificação e vendas</li>
+            <li class="off"><span class="ck">✕</span>Bônus 6: Guia de cuidados com a peça</li>
           </ul>
           <a class="btn" href="#checkout-basico">Quero o plano básico</a>
           <p class="secure">🔒 Compra segura · Link de acesso no seu e-mail</p>
@@ -734,10 +799,10 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
 
       <article class="plan complete">
         <span class="most">Mais escolhido</span>
-        <div class="plan-head">Mini aplicativo + 2 bônus</div>
+        <div class="plan-head">Mini aplicativo + 6 bônus</div>
         <div class="plan-body">
           <h3>Completo + Bônus</h3>
-          <p class="plan-sub">O mini aplicativo com as 80 receitas e os bônus liberados dentro dele.</p>
+          <p class="plan-sub">O mini aplicativo com as 80 receitas e os 6 bônus liberados dentro dele.</p>
           <div class="price"><span class="cur">R$</span> <span class="int">19</span><span class="cents">,90</span></div>
           <p class="price-note">Pagamento único · cerca de R$ 0,25 por receita</p>
           <ul>
@@ -747,6 +812,10 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
             <li><span class="ck">✓</span>Acesso vitalício ao mini aplicativo, direto no celular</li>
             <li><span class="ck">✓</span><span><strong>Bônus 1:</strong> Videoaulas de introdução liberadas no aplicativo</span></li>
             <li><span class="ck">✓</span><span><strong>Bônus 2:</strong> Lista de fornecedores liberada no aplicativo</span></li>
+            <li><span class="ck">✓</span><span><strong>Bônus 3:</strong> Sapatinhos, faixinhas e touquinhas combinando</span></li>
+            <li><span class="ck">✓</span><span><strong>Bônus 4:</strong> Guia de combinações de cores</span></li>
+            <li><span class="ck">✓</span><span><strong>Bônus 5:</strong> Guia de precificação e vendas</span></li>
+            <li><span class="ck">✓</span><span><strong>Bônus 6:</strong> Guia de cuidados com a peça</span></li>
           </ul>
           <a class="btn" href="#checkout-completo">Quero o plano completo →</a>
           <p class="secure">🔒 Compra segura · Link de acesso no seu e-mail</p>
@@ -767,6 +836,10 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
         <li><span class="ck">✓</span>Abre direto no celular, pelo link de acesso</li>
         <li><span class="ck">✓</span><span><strong>No completo — Bônus 1:</strong> videoaulas dentro do aplicativo</span></li>
         <li><span class="ck">✓</span><span><strong>No completo — Bônus 2:</strong> lista de fornecedores no aplicativo</span></li>
+        <li><span class="ck">✓</span><span><strong>No completo — Bônus 3:</strong> sapatinhos, faixinhas e touquinhas</span></li>
+        <li><span class="ck">✓</span><span><strong>No completo — Bônus 4:</strong> guia de combinações de cores</span></li>
+        <li><span class="ck">✓</span><span><strong>No completo — Bônus 5:</strong> guia de precificação e vendas</span></li>
+        <li><span class="ck">✓</span><span><strong>No completo — Bônus 6:</strong> guia de cuidados com a peça</span></li>
       </ul>
     </div>
   </div>
@@ -812,9 +885,11 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
           o link de acesso no seu e-mail e abre o mini aplicativo direto no celular, com as 80 receitas
           organizadas para escolher e seguir. Nenhum item físico é enviado.</p></details>
       <details><summary>Como recebo os bônus?</summary>
-        <p class="ans">Os bônus fazem parte do plano completo (R$ 19,90) e ficam liberados dentro do
-          mini aplicativo: as videoaulas, organizadas por capítulos, e a lista de fornecedores.
-          No plano básico (R$ 10,90) você recebe o mini aplicativo somente com as 80 receitas.</p></details>
+        <p class="ans">Os 6 bônus fazem parte do plano completo (R$ 19,90) e ficam liberados dentro do
+          mini aplicativo: videoaulas de introdução, lista de fornecedores, sapatinhos, faixinhas e
+          touquinhas combinando, guia de combinações de cores, guia de precificação e vendas e guia
+          de cuidados com a peça. No plano básico (R$ 10,90) você recebe o mini aplicativo somente
+          com as 80 receitas.</p></details>
       <details><summary>Sou iniciante. Vou conseguir?</summary>
         <p class="ans">Sim. Cada receita mostra corpete, saia, mangas e golinha em passo a passo com fotos e
           gráfico do ponto. E no plano completo as videoaulas de introdução ensinam os pontos do zero,
