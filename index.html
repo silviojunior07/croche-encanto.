@@ -404,9 +404,24 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
 @media (max-width:820px){
   section{padding:56px 0}
   .hero{padding:22px 0 64px}
-  .hero-grid{grid-template-columns:1fr}
-  .hero-img{max-width:480px;margin:0 auto;width:100%}
-  .hero-badge{left:6px;bottom:26px;width:104px;height:104px}
+  /* Celular: título → mockup do vestido → texto curto → botão */
+  .hero-grid{display:flex;flex-direction:column;gap:0}
+  .hero-copy{display:contents}
+  .hero-copy .kicker{order:1}
+  .hero-copy h1{order:2}
+  .hero-img{order:3;max-width:340px;margin:28px auto 6px;width:100%}
+  .hero .sub{order:4;margin-top:20px;font-size:1.03rem;max-width:30rem}
+  .hero-cta{order:5}
+  .trust{order:6}
+  .hero-pills{order:7}
+  /* A foto do vestido vira mockup de celular */
+  .hero-img .frame{border-radius:40px;border:11px solid #2b1a12;outline:none;
+    box-shadow:0 26px 50px rgba(90,36,16,.30)}
+  .hero-img::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);
+    width:104px;height:22px;border-radius:0 0 14px 14px;background:#2b1a12;z-index:2}
+  .hero-img img{aspect-ratio:4/4.55}
+  .hero-badge{left:-14px;bottom:30px;width:104px;height:104px}
+  .hero-tag{right:16px;bottom:16px}
   .plans{grid-template-columns:1fr;max-width:520px}
   .plan.complete{order:-1;transform:none}
   .bonus-grid{grid-template-columns:1fr}
@@ -450,13 +465,12 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
 
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
       <p class="kicker">Mini aplicativo · 80 receitas</p>
       <h1>Vestidinhos de bebê em crochê para <em>o momento mais lindo</em> da família</h1>
-      <p class="sub">Você recebe o acesso a um <strong>mini aplicativo com 80 receitas completas do RN aos 2 anos</strong>,
-        com gráfico, tabela de medidas, corpete, saia, mangas e golinha — tudo em passo a passo com fotos,
-        direto no celular. No plano completo, os <strong>bônus</strong> ficam liberados dentro do aplicativo:
-        videoaulas para aprender vendo e a lista de fornecedores para comprar o material certo.</p>
+      <p class="sub">Você recebe o acesso ao <strong>mini aplicativo com 80 receitas completas do RN aos 2 anos</strong> —
+        gráfico, medidas e passo a passo em fotos, direto no celular.
+        No plano completo, <strong>videoaulas + lista de fornecedores</strong> liberados no aplicativo.</p>
       <div class="hero-cta"><a class="btn" href="#planos">Quero as 80 receitas →</a></div>
       <div class="trust">
         <span>⚡ Acesso imediato</span><span>▣ Mini aplicativo no celular</span><span>🛡 Garantia de 7 dias</span>
