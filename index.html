@@ -432,7 +432,9 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
 }
 @media (max-width:560px){
   .wrap{width:calc(100% - 32px)}
-  .topbar{font-size:.78rem}
+  .topbar{font-size:clamp(.64rem,3.4vw,.74rem);line-height:1.25}
+  .topbar .wrap{flex-wrap:nowrap;gap:5px;padding-top:6px;padding-bottom:6px;white-space:nowrap}
+  .topbar .price{font-size:clamp(.76rem,3.9vw,.88rem)}
   .topbar .hide-s{display:none}
   .who,.receive ul{grid-template-columns:1fr}
   .mini-grid{grid-template-columns:1fr}
