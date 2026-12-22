@@ -190,20 +190,6 @@ section{padding:74px 0;position:relative}
   padding:10px 22px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 22px rgba(150,64,31,.35)}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--gold);font-style:normal}
 .center{text-align:center}
-.urgency{max-width:880px;margin:38px auto 0;background:linear-gradient(90deg,#4a1e0c,#6b3418);
-  color:#ffe9d6;border-radius:18px;padding:16px 22px;display:flex;align-items:center;
-  justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:var(--shadow)}
-.urgency .msg{font-weight:900;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.urgency .dot{width:10px;height:10px;border-radius:50%;background:#d98e6a;animation:pulse 1.2s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.count{display:flex;align-items:center;gap:7px;flex:0 0 auto;font-family:"Playfair Display",serif}
-.count b{background:var(--paper);color:var(--brown);border-radius:10px;min-width:54px;text-align:center;
-  font-size:1.55rem;padding:5px 8px;line-height:1.15}
-.count em{font-style:normal;font-size:1.3rem;color:var(--gold)}
-.progress{max-width:880px;margin:16px auto 0}
-.progress .bar{height:12px;border-radius:999px;background:#eeddc2;overflow:hidden}
-.progress .fill{height:100%;width:70%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--red))}
-.progress p{text-align:center;font-size:.88rem;color:var(--muted);margin-top:7px;font-weight:700;white-space:nowrap}
 .plans{display:grid;grid-template-columns:1fr 1.08fr;gap:28px;max-width:980px;margin:44px auto 0;align-items:stretch}
 .plan{background:var(--paper);border:2px solid #ecd9bd;border-radius:26px;overflow:hidden;
   box-shadow:0 14px 36px rgba(90,36,16,.12);display:flex;flex-direction:column;position:relative}
@@ -544,9 +530,6 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
   .bonus-grid{gap:18px}
   .mini-grid{grid-template-columns:1fr 1fr}
   .guarantee{flex-direction:column;text-align:center;padding:32px 26px}
-  .urgency{gap:10px;padding:14px 18px}
-  .urgency .msg{font-size:.9rem}
-  .count b{min-width:44px;font-size:1.35rem}
 }
 @media (max-width:760px){
   .bonus .body{padding:20px 18px 22px}
@@ -582,12 +565,6 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
   .plan h3{font-size:clamp(1.32rem,6vw,1.65rem);white-space:nowrap}
   .price-note{font-size:clamp(.72rem,3.4vw,.94rem)}
   .secure{font-size:clamp(.68rem,3.3vw,.86rem)}
-  .urgency{flex-wrap:nowrap;justify-content:space-between;gap:8px;padding:12px 14px}
-  .urgency .msg{font-size:clamp(.58rem,2.95vw,.86rem);gap:6px}
-  .urgency .dot{width:8px;height:8px;flex:0 0 auto}
-  .count{gap:4px}
-  .count b{min-width:clamp(30px,9.5vw,44px);font-size:clamp(1rem,3.6vw,1.3rem);padding:4px 6px}
-  .count em{font-size:1.05rem}
 }
 </style>
 </head>
@@ -887,16 +864,6 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
     <p class="lead">Tudo o que você precisa para sair do zero, dentro do mini aplicativo: os 80 modelos e,
       no completo, os 6 bônus liberados dentro dele.</p>
 
-    <div class="urgency">
-      <span class="msg"><span class="dot"></span> Oferta termina em</span>
-      <span class="count"><b id="cdMin">15</b><em>:</em><b id="cdSec">00</b></span>
-      <span class="msg" style="color:var(--gold)">ÚLTIMA CHANCE</span>
-    </div>
-    <div class="progress">
-      <div class="bar"><div class="fill"></div></div>
-      <p>70% da oferta já preenchida</p>
-    </div>
-
     <div class="plans">
       <article class="plan basic">
         <div class="plan-head">Plano Básico · Só o mini aplicativo</div>
@@ -1063,21 +1030,6 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
     items.forEach(function(t){ html += "<span>" + t + " <i>✦</i></span>"; });
   }
   document.getElementById("marqueeTrack").innerHTML = html;
-})();
-
-// Contador regressivo de 15 minutos
-(function(){
-  var total = 15 * 60;
-  var minEl = document.getElementById("cdMin");
-  var secEl = document.getElementById("cdSec");
-  function pad(n){ return (n < 10 ? "0" : "") + n; }
-  function tick(){
-    minEl.textContent = pad(Math.floor(total / 60));
-    secEl.textContent = pad(total % 60);
-    if (total > 0) total--;
-  }
-  tick();
-  setInterval(tick, 1000);
 })();
 
 // FAQ: abre uma pergunta por vez
