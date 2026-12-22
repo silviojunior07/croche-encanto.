@@ -591,11 +591,12 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
   .secure{font-size:clamp(.68rem,3.3vw,.86rem)}
 }
 /* ---------- pop-ups de oferta (upgrade e saída) ---------- */
-.pop-overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+.pop-overlay{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;
   padding:18px;background:rgba(46,16,5,.66);backdrop-filter:blur(4px);
   padding-bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   animation:pop-fade .22s ease both}
 .pop-overlay[hidden]{display:none!important}
+.pop-overlay.open{display:flex!important;visibility:visible;opacity:1}
 @keyframes pop-fade{from{opacity:0}to{opacity:1}}
 @keyframes pop-in{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 .pop-card{position:relative;width:min(480px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;
@@ -1220,20 +1221,25 @@ body.pop-open{overflow:hidden}
   var touchDevice = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
 
   function show(pop){
-    if (openPop) return;
+    if (openPop && !openPop.hidden) return;
     openPop = pop;
     lastFocus = document.activeElement;
     pop.hidden = false;
+    pop.removeAttribute("hidden");
+    pop.classList.add("open");
+    pop.style.display = "flex";
     document.body.classList.add("pop-open");
     var cta = pop.querySelector(".pop-cta");
-    if (cta) cta.focus({ preventScroll: true });
+    if (cta) { try { cta.focus({ preventScroll: true }); } catch (err) {} }
   }
   function hide(){
     if (!openPop) return;
     openPop.hidden = true;
+    openPop.classList.remove("open");
+    openPop.style.display = "";
     openPop = null;
     document.body.classList.remove("pop-open");
-    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (err) {} }
   }
 
   // Fechar: X, clique fora do cartão ou tecla Esc (fecha e fica na página)
@@ -1269,59 +1275,90 @@ body.pop-open{overflow:hidden}
     });
   });
 
-  // 1) Upgrade: clicar no plano básico abre a oferta do completo por R$ 19,90
-  if (btnBasico) {
-    btnBasico.addEventListener("click", function(e){
-      e.preventDefault();
-      show(upgradePop);
-    });
+  // 1) Upgrade: clicar no plano básico (R$ 14,90) abre a oferta do completo
+  // por R$ 19,90. Ligação direta no botão + delegação no documento (captura),
+  // para o clique abrir o pop-up em qualquer aparelho/navegador.
+  function openUpgrade(e){
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    show(upgradePop);
   }
+  if (btnBasico) btnBasico.addEventListener("click", openUpgrade);
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    var hit = t && t.closest ? t.closest("#btnBasico") : null;
+    if (hit) openUpgrade(e);
+  }, true);
 
-  // 2) Saída: uma única vez, só depois de alguns segundos na página
+  // 2) Saída: uma única vez por visita, ao tentar sair do site
   function tryExit(){
-    if (exitShown || converted || openPop) return;
-    if (Date.now() - pageStart < 5000) return;
+    if (exitShown || converted || (openPop && !openPop.hidden)) return;
+    if (Date.now() - pageStart < 1500) return;
     exitShown = true;
     show(exitPop);
   }
 
-  // Computador: mouse saindo pelo topo da janela (rumo a fechar/trocar de aba)
+  // Computador: mouse saindo da janela pelo topo (rumo a fechar/trocar de aba)
   document.addEventListener("mouseout", function(e){
-    if (!e.relatedTarget && e.clientY <= 8) tryExit();
+    if (!e.relatedTarget && e.clientY <= 20) tryExit();
+  });
+  document.documentElement.addEventListener("mouseleave", function(e){
+    if (e.clientY <= 20) tryExit();
   });
 
-  // Celular: botão/gesto de voltar (segura a saída uma vez para mostrar a oferta;
-  // depois de fechada, o próximo voltar sai de verdade)
+  // Botão/gesto de voltar (celular e computador): segura a saída uma vez para
+  // mostrar a oferta de R$ 9,90; depois de fechada, o próximo voltar sai de
+  // verdade. A trava é armada na primeira interação (toque, clique ou rolagem),
+  // porque os navegadores ignoram travas criadas sem interação da pessoa.
   var trapArmed = false;
-  function armBackTrap(){
-    if (!touchDevice || trapArmed || exitShown) return;
-    trapArmed = true;
-    try { history.pushState({ crocheExitTrap: 1 }, "", location.href); } catch (err) {}
+  function pushTrap(){
+    try { history.pushState({ crocheExitTrap: 1 }, ""); } catch (err) {}
   }
-  window.addEventListener("popstate", function(e){
+  function armBackTrap(){
+    if (trapArmed || exitShown || converted) return;
+    trapArmed = true;
+    pushTrap();
+  }
+  ["pointerdown", "touchstart", "click", "keydown"].forEach(function(evt){
+    document.addEventListener(evt, armBackTrap, { passive: true });
+  });
+  window.addEventListener("popstate", function(){
     if (!trapArmed) return;
-    if (!exitShown && !converted && !openPop && Date.now() - pageStart >= 5000) {
+    if (openPop && !openPop.hidden) {
+      var wasExit = openPop === exitPop;
+      hide();
+      if (!wasExit && !exitShown && !converted) pushTrap();
+      return;
+    }
+    if (!exitShown && !converted && Date.now() - pageStart >= 1500) {
       exitShown = true;
       show(exitPop);
-      try { history.pushState({ crocheExitTrap: 1 }, "", location.href); } catch (err) {}
-    } else if (exitShown && !(e.state && e.state.crocheExitTrap)) {
+      pushTrap();
+    } else {
       history.back();
     }
   });
 
-  // Celular: rolagem rápida para cima até o topo depois de descer bastante
+  // Celular: rolagem rápida para cima até perto do topo depois de descer
   var lastY = window.scrollY, lastT = Date.now(), maxY = window.scrollY;
   window.addEventListener("scroll", function(){
     var y = window.scrollY, now = Date.now();
     if (y > maxY) maxY = y;
-    if (y > 500) armBackTrap();
-    if (touchDevice && maxY > 1400 && y < 120 && lastY > y) {
+    armBackTrap();
+    if (touchDevice && maxY > 900 && y < 200 && lastY > y) {
       var velocity = (lastY - y) / Math.max(now - lastT, 1); // px por ms
-      if (velocity > 1.6) tryExit();
+      if (velocity > 0.9) tryExit();
     }
     lastY = y; lastT = now;
   }, { passive: true });
-  setTimeout(armBackTrap, 12000);
+  setTimeout(armBackTrap, 3000);
+
+  // Saiu para outro aplicativo/aba e voltou: mostra a oferta especial uma vez
+  var hiddenAt = 0;
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (hiddenAt && Date.now() - hiddenAt > 800 && Date.now() - pageStart > 8000) tryExit();
+    hiddenAt = 0;
+  });
 })();
 </script>
 </body>
