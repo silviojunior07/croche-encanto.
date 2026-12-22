@@ -51,15 +51,17 @@ a{text-decoration:none}
 h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;color:var(--brown)}
 h2{font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.16;font-weight:800;text-align:center}
 h2 em{color:var(--red);font-style:italic}
+h1,h2,h3{text-wrap:balance}
+.lead,.hero .sub,.app-note,.plan-sub,.bonus p,.guarantee p,.final p,footer p,.faq .ans{text-wrap:pretty}
 .lead{text-align:center;max-width:44rem;margin:14px auto 0;color:var(--muted);font-size:1.06rem}
 section{padding:74px 0;position:relative}
 .kicker{display:flex;align-items:center;justify-content:center;gap:14px;text-transform:uppercase;
-  letter-spacing:.22em;font-size:.72rem;font-weight:900;color:var(--brown2);margin-bottom:16px;text-align:center}
+  letter-spacing:.22em;font-size:.72rem;font-weight:900;color:var(--brown2);margin-bottom:16px;text-align:center;white-space:nowrap}
 .kicker::before,.kicker::after{content:"";height:2px;width:38px;background:var(--gold);border-radius:2px}
 .heart{color:var(--red);text-align:center;font-size:.95rem;margin-top:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;
   padding:16px 34px;border-radius:16px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;
-  font-size:1rem;color:#fff;background:linear-gradient(180deg,#c05a36,var(--red));
+  font-size:1rem;color:#fff;white-space:nowrap;background:linear-gradient(180deg,#c05a36,var(--red));
   box-shadow:0 12px 26px rgba(150,64,31,.38),inset 0 1px 0 rgba(255,255,255,.45);
   transition:transform .18s ease,box-shadow .18s ease;text-align:center}
 .btn:hover{background:linear-gradient(180deg,var(--red2),#7f3517);transform:translateY(-2px);box-shadow:0 18px 34px rgba(150,64,31,.45),inset 0 1px 0 rgba(255,255,255,.45)}
@@ -69,15 +71,16 @@ section{padding:74px 0;position:relative}
 .btn.light:hover{background:linear-gradient(180deg,#fffdf6,#f7e8d8);color:var(--red2)}
 .pill{display:inline-flex;align-items:center;gap:7px;background:var(--paper);border:1.5px solid #ecd9bd;
   color:var(--brown2);font-weight:800;font-size:.86rem;padding:8px 16px;border-radius:999px;
-  box-shadow:0 4px 12px rgba(90,36,16,.07)}
+  box-shadow:0 4px 12px rgba(90,36,16,.07);white-space:nowrap}
 
 /* ---------- barra superior ---------- */
 .topbar{background:linear-gradient(90deg,#96401f,#b5502f 45%,#96401f);color:#ffe9d6;
-  font-size:.86rem;font-weight:800;position:relative;z-index:5}
-.topbar .wrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  font-size:clamp(.64rem,2.2vw,.86rem);font-weight:800;position:relative;z-index:5}
+.topbar .wrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:nowrap;
   padding-top:9px;padding-bottom:9px;text-align:center}
+.topbar span{white-space:nowrap}
 .topbar .off{background:#1e7a46;color:#fff;border-radius:8px;padding:2px 10px;font-weight:900}
-.topbar .price{color:#f2c078;font-size:1.02rem;font-weight:900}
+.topbar .price{color:#f2c078;font-size:clamp(.76rem,2.6vw,1.02rem);font-weight:900;margin:0}
 .topbar a{background:linear-gradient(180deg,#eec27f,#c98f3d);color:#4a1e0c;border-radius:999px;
   padding:6px 18px;font-weight:900;text-transform:uppercase;font-size:.78rem;letter-spacing:.05em;min-height:32px;
   display:inline-flex;align-items:center}
@@ -85,10 +88,10 @@ section{padding:74px 0;position:relative}
 .logo-lockup{display:inline-flex;align-items:center;gap:16px;text-align:left}
 .logo-img{width:88px;height:88px;object-fit:contain;flex:0 0 auto;
   filter:drop-shadow(0 8px 16px rgba(150,64,31,.22))}
-.logo .name{font-family:"Great Vibes",cursive;font-size:clamp(2.4rem,6vw,3.4rem);color:var(--wine);line-height:1}
+.logo .name{font-family:"Great Vibes",cursive;font-size:clamp(2.4rem,6vw,3.4rem);color:var(--wine);line-height:1;white-space:nowrap}
 .logo .name span{color:var(--red)}
 .logo small{display:block;letter-spacing:.34em;text-transform:uppercase;font-size:.64rem;
-  font-weight:900;color:var(--caramel);margin-top:6px}
+  font-weight:900;color:var(--caramel);margin-top:6px;white-space:nowrap}
 @media (max-width:560px){
   .logo{padding-top:14px}
   .logo-lockup{gap:9px}
@@ -108,7 +111,7 @@ section{padding:74px 0;position:relative}
 .hero-cta .btn{width:min(480px,100%)}
 .trust{display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;margin-top:18px;
   font-size:.92rem;font-weight:700;color:var(--brown2)}
-.trust span{display:inline-flex;gap:7px;align-items:center}
+.trust span{display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
 .hero-pills{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:22px}
 .hero-img{position:relative}
 .hero-img .frame{border-radius:210px 210px 26px 26px;overflow:hidden;border:2px dashed rgba(181,80,47,.5);
@@ -121,7 +124,7 @@ section{padding:74px 0;position:relative}
 .hero-badge b{font-family:"Playfair Display",serif;font-size:1.7rem;line-height:1;color:#fff}
 .hero-badge small{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;padding:0 12px}
 .hero-tag{position:absolute;right:14px;bottom:14px;background:rgba(255,250,242,.94);border-radius:14px;
-  padding:10px 16px;font-weight:900;color:var(--wine);font-size:.88rem;box-shadow:0 8px 20px rgba(90,36,16,.18)}
+  padding:10px 16px;font-weight:900;color:var(--wine);font-size:.88rem;white-space:nowrap;box-shadow:0 8px 20px rgba(90,36,16,.18)}
 
 /* ---------- carrosséis de modelos e depoimentos ---------- */
 .showcase{padding:26px 0 66px}
@@ -141,7 +144,7 @@ section{padding:74px 0;position:relative}
   border:1.5px solid #f0ddc4;box-shadow:0 14px 30px rgba(90,36,16,.16);background:#f6e8d5}
 .dress-card img{width:100%;height:100%;object-fit:cover}
 .dress-card figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,250,242,.93);
-  color:var(--wine);font-weight:900;font-size:.86rem;padding:6px 14px;border-radius:999px;
+  color:var(--wine);font-weight:900;font-size:.86rem;padding:6px 14px;border-radius:999px;white-space:nowrap;
   box-shadow:0 6px 16px rgba(90,36,16,.18)}
 .depo-card{position:relative;flex:0 0 auto;width:212px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;
   border:1.5px solid #ecd0b8;box-shadow:0 14px 30px rgba(90,36,16,.16)}
@@ -184,39 +187,40 @@ section{padding:74px 0;position:relative}
 /* ---------- planos ---------- */
 .badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#c65f3a,var(--wine));
   color:#ffe9d6;font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:.74rem;
-  padding:10px 22px;border-radius:999px;box-shadow:0 10px 22px rgba(150,64,31,.35)}
+  padding:10px 22px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 22px rgba(150,64,31,.35)}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--gold);font-style:normal}
 .center{text-align:center}
 .urgency{max-width:880px;margin:38px auto 0;background:linear-gradient(90deg,#4a1e0c,#6b3418);
   color:#ffe9d6;border-radius:18px;padding:16px 22px;display:flex;align-items:center;
   justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:var(--shadow)}
-.urgency .msg{font-weight:900;display:flex;align-items:center;gap:10px}
+.urgency .msg{font-weight:900;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .urgency .dot{width:10px;height:10px;border-radius:50%;background:#d98e6a;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{opacity:.35}}
-.count{display:flex;align-items:center;gap:7px;font-family:"Playfair Display",serif}
+.count{display:flex;align-items:center;gap:7px;flex:0 0 auto;font-family:"Playfair Display",serif}
 .count b{background:var(--paper);color:var(--brown);border-radius:10px;min-width:54px;text-align:center;
   font-size:1.55rem;padding:5px 8px;line-height:1.15}
 .count em{font-style:normal;font-size:1.3rem;color:var(--gold)}
 .progress{max-width:880px;margin:16px auto 0}
 .progress .bar{height:12px;border-radius:999px;background:#eeddc2;overflow:hidden}
 .progress .fill{height:100%;width:70%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--red))}
-.progress p{text-align:center;font-size:.88rem;color:var(--muted);margin-top:7px;font-weight:700}
+.progress p{text-align:center;font-size:.88rem;color:var(--muted);margin-top:7px;font-weight:700;white-space:nowrap}
 .plans{display:grid;grid-template-columns:1fr 1.08fr;gap:28px;max-width:980px;margin:44px auto 0;align-items:stretch}
 .plan{background:var(--paper);border:2px solid #ecd9bd;border-radius:26px;overflow:hidden;
   box-shadow:0 14px 36px rgba(90,36,16,.12);display:flex;flex-direction:column;position:relative}
 .plan.complete{border-color:var(--red);box-shadow:0 26px 54px rgba(181,80,47,.30);transform:translateY(-14px)}
-.plan-head{padding:18px 24px;text-align:center;font-weight:900;letter-spacing:.14em;
-  text-transform:uppercase;font-size:.86rem;background:#f3e3cb;color:var(--brown2)}
+.plan-head{padding:18px 24px;text-align:center;font-weight:900;letter-spacing:.1em;line-height:1.25;
+  text-transform:uppercase;font-size:clamp(.6rem,2.6vw,.86rem);white-space:nowrap;
+  background:#f3e3cb;color:var(--brown2)}
 .plan.complete .plan-head{background:linear-gradient(180deg,#c05a36,var(--red));color:#fff;text-align:left;padding-right:104px}
 .plan-body{padding:28px 30px 32px;display:flex;flex-direction:column;flex:1}
 .plan h3{font-size:1.65rem;text-align:center}
 .plan .plan-sub{text-align:center;color:var(--muted);font-size:.96rem;margin-top:6px}
-.price{text-align:center;margin:20px 0 4px;color:var(--brown)}
+.price{text-align:center;margin:20px 0 4px;color:var(--brown);white-space:nowrap}
 .price .cur{font-family:"Playfair Display",serif;font-size:1.5rem;font-weight:700;vertical-align:2.1rem}
 .price .int{font-family:"Playfair Display",serif;font-size:4.6rem;font-weight:800;line-height:1}
 .price .cents{font-family:"Playfair Display",serif;font-size:1.7rem;font-weight:700;vertical-align:2rem}
-.price-note{text-align:center;color:var(--muted);font-weight:700;font-size:.94rem}
-.price-old{text-align:center;margin-top:20px;color:var(--muted);font-weight:800;font-size:1.02rem}
+.price-note{text-align:center;color:var(--muted);font-weight:700;font-size:.94rem;white-space:nowrap}
+.price-old{text-align:center;margin-top:20px;color:var(--muted);font-weight:800;font-size:1.02rem;white-space:nowrap}
 .price-old s{color:var(--red2);text-decoration-color:var(--red);text-decoration-thickness:2px}
 .price-old + .price{margin-top:0}
 .plan .gift{display:inline-block;font-size:1.05em;line-height:1;vertical-align:-2px}
@@ -325,7 +329,7 @@ section{padding:74px 0;position:relative}
   border:2px dashed rgba(255,233,214,.75);box-shadow:0 12px 24px rgba(90,36,16,.42)}
 .plan-photo .seal-badge b{font-family:"Playfair Display",serif;font-size:1.65rem;line-height:1;color:#fff}
 .plan-photo .seal-badge small{font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;font-weight:900;
-  padding:0 8px;line-height:1.3}
+  padding:0 8px;line-height:1.3;white-space:nowrap}
 .plan.complete .plan-photo .seal-badge{background:radial-gradient(circle at 35% 30%,#eec27f,var(--gold));
   color:#4a1e0c;border-color:rgba(74,30,12,.45)}
 .plan.complete .plan-photo .seal-badge b{color:#4a1e0c}
@@ -342,20 +346,13 @@ section{padding:74px 0;position:relative}
 .plan li .ck{flex:0 0 23px;width:23px;height:23px;border-radius:50%;background:var(--red);color:#fff;
   display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:900;margin-top:1px}
 .plan .btn{width:100%;margin-top:auto}
-.secure{text-align:center;font-size:.86rem;color:var(--muted);margin-top:14px;font-weight:700}
+.secure{text-align:center;font-size:.86rem;color:var(--muted);margin-top:14px;font-weight:700;white-space:nowrap}
 .most{position:absolute;top:52px;right:-44px;transform:rotate(38deg);
   background:linear-gradient(135deg,#f9e2a8,#eec27f 28%,#c98f3d 52%,#f2d492 76%,#a8742a);
-  color:#4a1e0c;font-weight:900;font-size:.72rem;letter-spacing:.12em;padding:7px 52px;z-index:3;
+  color:#4a1e0c;font-weight:900;font-size:.72rem;letter-spacing:.12em;padding:7px 52px;z-index:3;white-space:nowrap;
   border-block:1px solid rgba(255,248,220,.85);
   text-shadow:0 1px 0 rgba(255,248,220,.65);
   box-shadow:0 8px 20px rgba(168,116,42,.45),inset 0 1px 0 rgba(255,255,255,.7)}
-.receive{max-width:880px;margin:48px auto 0;background:var(--paper);border:1.5px solid #ecd9bd;
-  border-radius:var(--radius);padding:30px 34px;box-shadow:0 12px 30px rgba(90,36,16,.1)}
-.receive h3{text-align:center;font-size:1.4rem;margin-bottom:20px}
-.receive ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:13px 30px}
-.receive li{display:flex;gap:11px;align-items:flex-start}
-.receive .ck{flex:0 0 23px;width:23px;height:23px;border-radius:50%;background:var(--red);color:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:900;margin-top:1px}
 
 
 /* ---------- arte do mini aplicativo ---------- */
@@ -389,7 +386,7 @@ section{padding:74px 0;position:relative}
   display:flex;flex-direction:column;min-height:0}
 .app-grid img{width:100%;flex:1;min-height:0;object-fit:cover}
 .app-grid figcaption{padding:8px 11px;font-weight:900;color:var(--wine);font-size:.78rem;
-  background:var(--paper)}
+  background:var(--paper);white-space:nowrap}
 .app-nav{margin-top:auto;display:flex;justify-content:space-around;gap:6px;
   border-top:1.5px dashed #ecd9bd;padding:12px 8px 4px}
 .app-nav span{display:flex;flex-direction:column;align-items:center;gap:2px;
@@ -441,6 +438,7 @@ section{padding:74px 0;position:relative}
   .app-body{padding:12px 15px 15px;gap:11px}
   .app-brand{font-size:1.55rem}
   .app-hello{font-size:1.08rem}
+  .app-grid figcaption{font-size:clamp(.6rem,3vw,.78rem);padding:7px 9px}
 }
 
 /* ---------- bônus ---------- */
@@ -456,8 +454,9 @@ section{padding:74px 0;position:relative}
 .bonus li::before{content:"✓";color:var(--red);font-weight:900}
 .bonus .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;
   border-top:1.5px dashed #ecd9bd;padding-top:16px;font-size:.9rem;color:var(--muted);font-weight:700}
+.bonus .foot>span{white-space:nowrap}
 .included{background:#e7f4e4;color:#1e7a46;font-weight:900;border-radius:999px;padding:5px 14px;
-  font-size:.76rem;letter-spacing:.08em}
+  font-size:.76rem;letter-spacing:.08em;white-space:nowrap}
 .bonus-section{padding:10px 0 76px}
 .bonus-section .bonus-grid{margin-top:30px}
 .bonus-receive-title{text-align:center;font-size:clamp(1.5rem,3.2vw,2rem);margin-top:58px}
@@ -545,6 +544,15 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
   .bonus-grid{gap:18px}
   .mini-grid{grid-template-columns:1fr 1fr}
   .guarantee{flex-direction:column;text-align:center;padding:32px 26px}
+  .urgency{gap:10px;padding:14px 18px}
+  .urgency .msg{font-size:.9rem}
+  .count b{min-width:44px;font-size:1.35rem}
+}
+@media (max-width:760px){
+  .bonus .body{padding:20px 18px 22px}
+  .bonus .tag{font-size:.62rem;letter-spacing:.1em;white-space:nowrap}
+  .bonus h3{font-size:1.15rem}
+  .bonus .foot{flex-direction:column;align-items:flex-start;gap:6px;font-size:.8rem}
 }
 @media (max-width:560px){
   .wrap{width:calc(100% - 32px)}
@@ -552,22 +560,34 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
   .topbar .wrap{flex-wrap:nowrap;gap:5px;padding-top:6px;padding-bottom:6px;white-space:nowrap}
   .topbar .price{font-size:clamp(.76rem,3.9vw,.88rem)}
   .topbar .hide-s{display:none}
-  .who,.receive ul{grid-template-columns:1fr}
+  .who{grid-template-columns:1fr}
   .mini-grid{grid-template-columns:1fr}
   .plan-body{padding:24px 21px 28px}
   .bonus-grid{gap:12px}
   .bonus{border-radius:18px}
   .bonus .body{padding:14px 13px 16px}
-  .bonus .tag{font-size:.56rem;letter-spacing:.1em}
+  .bonus .tag{font-size:clamp(.4rem,2.05vw,.56rem);letter-spacing:.05em;white-space:nowrap}
   .bonus h3{font-size:.98rem;margin:6px 0 7px}
   .bonus p{font-size:.8rem;line-height:1.45}
   .bonus ul{margin:11px 0 13px;gap:6px;font-size:.78rem;line-height:1.4}
   .bonus li{gap:6px}
-  .bonus .foot{flex-direction:column;align-items:flex-start;gap:6px;padding-top:11px;font-size:.72rem}
+  .bonus .foot{flex-direction:column;align-items:flex-start;gap:6px;padding-top:11px;font-size:clamp(.5rem,2.55vw,.68rem)}
   .included{padding:4px 10px;font-size:.64rem}
-  .receive{padding:26px 22px}
-  .urgency{justify-content:center;text-align:center}
   .btn{font-size:.92rem;padding:16px 20px}
+  .kicker{font-size:clamp(.56rem,2.9vw,.72rem);letter-spacing:.16em;gap:10px}
+  .kicker::before,.kicker::after{width:24px}
+  .showcase h2 br{display:none}
+  .plan-head{padding:16px 18px}
+  .plan.complete .plan-head{padding:16px 96px 16px 18px}
+  .plan h3{font-size:clamp(1.32rem,6vw,1.65rem);white-space:nowrap}
+  .price-note{font-size:clamp(.72rem,3.4vw,.94rem)}
+  .secure{font-size:clamp(.68rem,3.3vw,.86rem)}
+  .urgency{flex-wrap:nowrap;justify-content:space-between;gap:8px;padding:12px 14px}
+  .urgency .msg{font-size:clamp(.58rem,2.95vw,.86rem);gap:6px}
+  .urgency .dot{width:8px;height:8px;flex:0 0 auto}
+  .count{gap:4px}
+  .count b{min-width:clamp(30px,9.5vw,44px);font-size:clamp(1rem,3.6vw,1.3rem);padding:4px 6px}
+  .count em{font-size:1.05rem}
 }
 </style>
 </head>
@@ -933,25 +953,6 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
       </article>
     </div>
 
-    <div class="receive">
-      <h3>O que você recebe</h3>
-      <ul>
-        <li><span class="ck">✓</span>Mini aplicativo com 80 receitas completas de vestidos de bebê</li>
-        <li><span class="ck">✓</span>Gráfico dos pontos de cada modelo</li>
-        <li><span class="ck">✓</span>Tabela de medidas do RN aos 2 anos</li>
-        <li><span class="ck">✓</span>Corpete, saia, mangas e golinha passo a passo com fotos</li>
-        <li><span class="ck">✓</span>Montagem e acabamento: babados, laços e flores</li>
-        <li><span class="ck">✓</span>Modelos para o dia a dia, festas, ensaios e batizado</li>
-        <li><span class="ck">✓</span>Acesso vitalício ao mini aplicativo</li>
-        <li><span class="ck">✓</span>Abre direto no celular, pelo link de acesso</li>
-        <li><span class="ck">✓</span><span><strong>No completo — Bônus 1:</strong> videoaulas dentro do aplicativo</span></li>
-        <li><span class="ck">✓</span><span><strong>No completo — Bônus 2:</strong> lista de fornecedores no aplicativo</span></li>
-        <li><span class="ck">✓</span><span><strong>No completo — Bônus 3:</strong> sapatinhos, faixinhas e touquinhas</span></li>
-        <li><span class="ck">✓</span><span><strong>No completo — Bônus 4:</strong> guia de combinações de cores</span></li>
-        <li><span class="ck">✓</span><span><strong>No completo — Bônus 5:</strong> guia de precificação e vendas</span></li>
-        <li><span class="ck">✓</span><span><strong>No completo — Bônus 6:</strong> guia de cuidados com a peça</span></li>
-      </ul>
-    </div>
   </div>
 </section>
 
