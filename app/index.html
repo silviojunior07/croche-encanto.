@@ -85,6 +85,34 @@ section{padding:26px 0 6px}
 .cat b{display:block;font-family:"Playfair Display",serif;font-size:1.08rem;color:var(--terra-d);margin:4px 0 2px}
 .cat span{font-size:.82rem;color:var(--ink2);font-weight:700}
 
+/* módulos (tela inicial) */
+.modules-head{padding:24px 0 4px}
+.modules-head h1{font-size:clamp(1.8rem,5.4vw,2.6rem);color:var(--terra-d)}
+.modules-head h1 em{color:var(--caramelo);font-style:normal}
+.modules-head p{color:var(--ink2);font-size:1.02rem;margin-top:8px;max-width:36rem}
+.module-main{display:grid;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--caramelo);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);padding:0;margin-top:18px}
+@media(min-width:760px){.module-main{grid-template-columns:1.05fr .95fr;align-items:stretch}}
+.module-main .ph{position:relative;min-height:210px}
+.module-main .ph img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 22%}
+@media(min-width:760px){.module-main .ph img{aspect-ratio:auto;position:absolute;inset:0}}
+.module-main .bd{padding:20px 20px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.module-kicker{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--caramelo)}
+.module-main h2{font-size:clamp(1.55rem,4.6vw,2.1rem);color:var(--terra-d)}
+.module-main .desc{color:var(--ink2);font-size:.98rem}
+.module-meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.module-meta span{background:var(--chip);color:var(--terra-d);font-weight:900;font-size:.78rem;border-radius:999px;padding:5px 12px}
+.module-open{display:inline-flex;align-items:center;gap:8px;background:var(--terra);color:#fff;font-weight:900;border-radius:999px;padding:12px 22px;margin-top:12px;align-self:flex-start;box-shadow:0 8px 18px rgba(181,80,47,.3);font-size:.98rem}
+.module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:860px){.module-grid{grid-template-columns:repeat(3,1fr)}}
+.module-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);text-align:left;padding:0;width:100%;display:flex;flex-direction:column}
+.module-card .ph{position:relative}
+.module-card .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%}
+.module-card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.module-card h3{font-size:1.02rem;color:var(--terra-d);line-height:1.25}
+.module-card p{font-size:.84rem;color:var(--ink2);line-height:1.45}
+.module-card .open{margin-top:auto;padding-top:10px;color:var(--terra);font-weight:900;font-size:.9rem}
+.module-main:active,.module-card:active{transform:scale(.99)}
+
 /* busca e filtros */
 .search{display:flex;gap:10px;margin:6px 0 12px}
 .search input{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:13px 18px;font-size:1rem;font-family:inherit;color:var(--ink);min-height:50px;min-width:0}
@@ -483,30 +511,23 @@ function cardHTML(a,i){var d=dressObj(a,i);
 }
 function gridHTML(list){return list.length?'<div class="grid">'+list.map(function(x){return cardHTML(DRESSES[x],x)}).join("")+"</div>":
   '<div class="empty"><div class="big">🧶</div><h3>Nenhum vestidinho por aqui</h3><p>Tente outro nome ou limpe os filtros.</p></div>'}
+function bonusModuleCard(b){
+  return '<button class="module-card" data-bonus="'+b.n+'" aria-label="Abrir o módulo do Bônus '+b.n+': '+esc(b.t)+'">'+
+  '<span class="ph"><img src="'+IMAGES[b.img]+'" alt="'+esc(b.t)+'"></span>'+
+  '<span class="bd"><span class="module-kicker">Módulo · Bônus '+b.n+'</span><h3>'+esc(b.t)+'</h3><p>'+esc(b.d)+'</p>'+
+  '<span class="open">Abrir módulo ›</span></span></button>';
+}
 function homeHTML(){
-  var favCount=Object.keys(state.favs).length;
-  var destaque=[0,1,2,43,47,26,29,15];
-  return '<div class="hero"><div class="hero-grid"><div>'+
-  '<h1>Seus vestidinhos,<br><em>receita por receita</em></h1>'+
-  '<p>Olá! Aqui estão as 80 receitas completas dos vestidinhos Crochê Encanto: materiais, medidas do recém-nascido aos 4 anos, gráfico do ponto e passo a passo explicadinho, para você fazer sem travar.</p>'+
-  '<div class="stats"><div class="stat"><b>'+DRESSES.length+'</b><span>receitas liberadas</span></div>'+
-  '<div class="stat"><b>9</b><span>tamanhos por receita</span></div>'+
-  '<div class="stat"><b>6</b><span>bônus do completo</span></div></div>'+
-  '<p style="margin-top:18px"><button class="btn" data-nav="vestidos">Ver todos os vestidinhos</button></p></div>'+
-  '<div class="hero-img"><img src="'+IMAGES["vestido-girassol-creme"]+'" alt="Vestidinho girassol creme em crochê"></div></div></div>'+
-  '<section><div class="sec-head"><div><h2>Por onde você quer começar?</h2></div></div><div class="cats">'+
-  '<button class="cat" data-catgo="classico"><span class="ic">👗</span><b>Clássicos</b><span>os de sempre, atemporais</span></button>'+
-  '<button class="cat" data-catgo="festa"><span class="ic">🎀</span><b>Festa</b><span>para fotos e comemorações</span></button>'+
-  '<button class="cat" data-catgo="batizado"><span class="ic">🤍</span><b>Batizado</b><span>branco, renda e delicadeza</span></button>'+
-  '<button class="cat" data-catgo="diaadia"><span class="ic">🌼</span><b>Dia a dia</b><span>leves e rapidinhos de fazer</span></button>'+
-  '</div></section>'+
-  '<section><div class="sec-head"><div><h2>Modelos em destaque</h2><p>Para você conhecer o capricho das receitas</p></div>'+
-  '<button class="linkbtn" data-nav="vestidos">Ver todos →</button></div>'+gridHTML(destaque)+'</section>'+
-  '<section><div class="sec-head"><div><h2>Seus 6 bônus</h2><p>Inclusos no plano completo, liberados aqui dentro</p></div>'+
-  '<button class="linkbtn" data-nav="bonus">Abrir bônus →</button></div><div class="bonus-grid">'+
-  BONUS.map(bonusCard).join("")+'</div></section>'+
-  (favCount?'<section><div class="sec-head"><div><h2>Seus favoritos</h2></div><button class="linkbtn" data-nav="favoritos">Ver favoritos →</button></div>'+
-    gridHTML(Object.keys(state.favs).map(Number).slice(0,4))+'</section>':"")+
+  return '<div class="modules-head"><h1>Olá! Por onde você<br>quer <em>começar?</em></h1>'+
+  '<p>Seu aplicativo está organizado em módulos: toque em um módulo para abrir tudo o que tem dentro dele.</p></div>'+
+  '<button class="module-main" data-nav="vestidos" aria-label="Abrir o módulo de receitas com os 80 vestidinhos">'+
+  '<span class="ph"><img src="'+IMAGES["vestido-girassol-creme"]+'" alt="Vestidinho girassol creme em crochê"></span>'+
+  '<span class="bd"><span class="module-kicker">Módulo principal</span><h2>Receitas dos vestidinhos</h2>'+
+  '<span class="desc">Todas as '+DRESSES.length+' receitas completas: materiais, medidas, gráfico do ponto e passo a passo explicadinho.</span>'+
+  '<span class="module-meta"><span>'+DRESSES.length+' receitas</span><span>Recém-nascido aos 4 anos</span><span>9 tamanhos</span></span>'+
+  '<span class="module-open">Abrir as '+DRESSES.length+' receitas ›</span></span></button>'+
+  '<section><div class="sec-head"><div><h2>Módulos dos bônus</h2><p>Os 6 bônus do plano completo, liberados aqui dentro</p></div></div>'+
+  '<div class="module-grid">'+BONUS.map(bonusModuleCard).join("")+'</div></section>'+
   '<footer>Crochê Encanto · feito à mão com amor<br>80 vestidinhos com receita completa, do recém-nascido aos 4 anos.</footer>';
 }
 function bonusCard(b){
@@ -521,7 +542,8 @@ function listHTML(){
     if(state.diff!=="todos"&&d.diff!==state.diff)return false;
     if(state.q&&d.name.toLowerCase().indexOf(state.q.toLowerCase())<0)return false;
     return true});
-  return '<section><div class="sec-head"><div><h2>Vestidinhos</h2><p>'+list.length+' receita'+(list.length===1?"":"s")+' · toque para abrir o passo a passo completo</p></div></div>'+
+  return '<button class="back" data-nav="home">← Voltar aos módulos</button>'+
+  '<section style="padding-top:2px"><div class="sec-head"><div><h2>Módulo de receitas</h2><p>'+list.length+' receita'+(list.length===1?"":"s")+' de vestidinhos · toque para abrir o passo a passo completo</p></div></div>'+
   '<div class="search"><input id="q" type="search" placeholder="Buscar pelo nome: girassol, batizado, rosa..." value="'+esc(state.q)+'" aria-label="Buscar vestidinho"></div>'+
   '<div class="chips">'+cats.map(function(c){return '<button class="chip'+(state.cat===c[0]?" on":"")+'" data-cat="'+c[0]+'">'+c[1]+"</button>"}).join("")+'</div>'+
   '<div class="chips">'+diffs.map(function(c){return '<button class="chip'+(state.diff===c[0]?" on":"")+'" data-diff="'+c[0]+'">'+c[1]+"</button>"}).join("")+'</div>'+
@@ -529,12 +551,14 @@ function listHTML(){
 }
 function favHTML(){
   var list=Object.keys(state.favs).map(Number);
-  return '<section><div class="sec-head"><div><h2>Seus favoritos</h2><p>Toque no coração de um vestidinho para guardar ele aqui</p></div></div>'+
+  return '<button class="back" data-nav="home">← Voltar aos módulos</button>'+
+  '<section style="padding-top:2px"><div class="sec-head"><div><h2>Seus favoritos</h2><p>Toque no coração de um vestidinho para guardar ele aqui</p></div></div>'+
   (list.length?gridHTML(list):'<div class="empty"><div class="big">♡</div><h3>Nenhum favorito ainda</h3><p>Na lista de vestidinhos, toque no coração dos modelos que você quer fazer primeiro.</p><p style="margin-top:16px"><button class="btn" data-nav="vestidos">Ver vestidinhos</button></p></div>')+'</section>';
 }
 function bonusListHTML(){
-  return '<section><div class="sec-head"><div><h2>Meus bônus</h2><p>Os 6 bônus do plano completo, liberados para você</p></div></div>'+
-  '<div class="bonus-grid">'+BONUS.map(bonusCard).join("")+'</div></section>';
+  return '<button class="back" data-nav="home">← Voltar aos módulos</button>'+
+  '<section style="padding-top:2px"><div class="sec-head"><div><h2>Módulos dos bônus</h2><p>Toque em um módulo para abrir o conteúdo daquele bônus</p></div></div>'+
+  '<div class="module-grid">'+BONUS.map(bonusModuleCard).join("")+'</div></section>';
 }
 
 /* ===== receita completa ===== */
@@ -556,7 +580,7 @@ function recipeHTML(i){
   steps.push("<b>Fechamento e montagem:</b> costure 3 botõezinhos nas costas da pala (ou na alça, se for de alcinha) e faça as casinhas com 4 corr na borda oposta, conferindo o espaçamento com a peça fechada. Esconda todas as pontas com a agulha de tapeçaria, indo e voltando 3 vezes pelo avesso — ponta mal escondida é o que desfia a peça na lavagem.");
   steps.push("<b>Acabamento final:</b> lave a peça pronta à mão com sabão neutro, esprema sem torcer, abra sobre uma toalha no formato do vestido e deixe secar à sombra. Só depois de seca confira o comprimento final: "+s.comp+" cm do ombro à barra.");
   var doneCount=steps.filter(function(_,k){return state.done[i+"-"+k]}).length;
-  return '<button class="back" data-nav="vestidos">← Voltar aos vestidinhos</button>'+
+  return '<button class="back" data-nav="vestidos">← Voltar ao módulo de receitas</button>'+
   '<div class="detail-hero"><div class="ph">'+favBtn(i)+'<img src="'+IMAGES[d.img]+'" alt="Vestidinho de crochê '+esc(d.name)+'"></div>'+
   '<div><h1>'+esc(d.name)+'</h1><p class="desc">'+esc(d.desc)+'</p>'+
   '<div class="info-row"><span class="info">Nível<b>'+d.diff+'</b></span><span class="info">Ponto da saia<b>'+p.name+'</b></span>'+
@@ -589,7 +613,7 @@ function recipeHTML(i){
 }
 
 /* ===== bônus: conteúdo completo ===== */
-function bonusHead(b){return '<button class="back" data-nav="bonus">← Voltar aos bônus</button>'+
+function bonusHead(b){return '<button class="back" data-nav="bonus">← Voltar aos módulos dos bônus</button>'+
  '<div class="detail-hero"><div class="ph"><img src="'+IMAGES[b.img]+'" alt="'+esc(b.t)+'"></div>'+
  '<div><p style="font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--caramelo);font-size:.78rem">Bônus '+b.n+' · liberado</p>'+
  '<h1>'+esc(b.t)+'</h1><p class="desc">'+esc(b.d)+'</p></div></div>'}
