@@ -128,7 +128,7 @@ section{padding:74px 0;position:relative}
 .video-col{text-align:center}
 .video-label{letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:900;
   color:var(--brown2);margin-bottom:14px;white-space:nowrap}
-.vsl{position:relative;width:min(330px,84vw);aspect-ratio:9/16;margin-inline:auto;border-radius:26px;
+.vsl{position:relative;width:min(380px,84vw);aspect-ratio:3/4;margin-inline:auto;border-radius:26px;
   overflow:hidden;border:2px dashed rgba(217,79,92,.5);outline:10px solid rgba(255,251,246,.65);
   box-shadow:var(--shadow);cursor:pointer;background:var(--cream2);padding:0;display:block}
 .vsl img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
@@ -151,7 +151,17 @@ section{padding:74px 0;position:relative}
   white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
 .vsl.show-soon .soon{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:900px){
-  .hero-grid{grid-template-columns:1fr;gap:38px}
+  /* celular: headline → VSL 3:4 → subheadline → botão */
+  .hero-grid{display:flex;flex-direction:column;gap:0}
+  .hero-text{display:contents}
+  .hero .kicker{order:1}
+  .hero h1{order:2}
+  .video-col{order:3;margin-top:26px}
+  .vsl{width:min(430px,100%)}
+  .hero .sub{order:4}
+  .hero-cta{order:5}
+  .trust{order:6}
+  .hero-pills{order:7}
   .hero{padding:22px 0 64px}
 }
 
@@ -440,7 +450,7 @@ body.pop-open{overflow:hidden}
 
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-text">
       <p class="kicker">Guia completo · 80 receitas</p>
       <h1>80 bolsas de crochê com cara de vitrine pra transformar seu crochê em <em>renda extra</em></h1>
       <p class="sub">Receitas completas com <strong>gráfico, materiais, medidas e passo a passo em fotos</strong> — da base às alças, do forro ao fecho. Pra você fazer, usar, presentear e <strong>vender as bolsas prontas</strong>, mesmo começando do zero.</p>
