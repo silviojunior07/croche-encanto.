@@ -989,7 +989,7 @@ body.pop-open{overflow:hidden}
             <p class="price-old">De <s>R$ 24,90</s> por apenas</p>
             <div class="price"><span class="cur">R$</span> <span class="int">12</span><span class="cents">,90</span></div>
             <p class="price-note">Pagamento único · cerca de R$ 0,16 por receita</p>
-            <a class="btn" href="#checkout-basico" id="btnBasico">Quero as 80 receitas</a>
+            <a class="btn" href="https://pay.cakto.com.br/37rujo8_1564784" id="btnBasico">Quero as 80 receitas</a>
           </div>
           <p class="secure">🔒 Compra segura · Link de acesso no seu e-mail</p>
         </div>
@@ -1021,7 +1021,7 @@ body.pop-open{overflow:hidden}
             <p class="price-old">De <s>R$ 52,90</s> por apenas</p>
             <div class="price"><span class="cur">R$</span> <span class="int">22</span><span class="cents">,90</span></div>
             <p class="price-note">Pagamento único · cerca de R$ 0,29 por receita</p>
-            <a class="btn" href="#checkout-completo">Quero as 80 receitas →</a>
+            <a class="btn" href="https://pay.cakto.com.br/8boxqzm">Quero as 80 receitas →</a>
           </div>
           <p class="secure">🔒 Compra segura · Link de acesso no seu e-mail</p>
         </div>
@@ -1141,8 +1141,8 @@ body.pop-open{overflow:hidden}
       <p class="price-old">De <s>R$ 22,90</s> por apenas</p>
       <div class="price"><span class="cur">R$</span> <span class="int">19</span><span class="cents">,90</span></div>
       <p class="price-note">Pagamento único · acesso imediato</p>
-      <a class="btn pop-cta" href="#checkout-completo-17-90">Quero o completo por R$ 17,90 →</a>
-      <a class="pop-decline" href="#checkout-basico">Não, quero só o básico por R$ 12,90</a>
+      <a class="btn pop-cta" href="https://pay.cakto.com.br/qc4xm2v">Quero o completo por R$ 17,90 →</a>
+      <a class="pop-decline" href="https://pay.cakto.com.br/37rujo8_1564784">Não, quero só o básico por R$ 12,90</a>
       <p class="pop-secure">🔒 Compra segura · Garantia de 7 dias</p>
     </div>
   </div>
@@ -1173,7 +1173,7 @@ body.pop-open{overflow:hidden}
       <p class="price-old">De <s>R$ 22,90</s> por apenas</p>
       <div class="price"><span class="cur">R$</span> <span class="int">9</span><span class="cents">,90</span></div>
       <p class="price-note">Pagamento único · acesso imediato</p>
-      <a class="btn pop-cta" href="#checkout-especial-9-90">Quero o completo por R$ 9,90 →</a>
+      <a class="btn pop-cta" href="https://pay.cakto.com.br/en3xy8o">Quero o completo por R$ 9,90 →</a>
       <a class="pop-decline" href="#" data-pop-close>Não, quero sair mesmo assim</a>
       <p class="pop-secure">🔒 Compra segura · Garantia de 7 dias</p>
     </div>
@@ -1276,7 +1276,7 @@ body.pop-open{overflow:hidden}
 
   // Clique que segue de verdade para um checkout desliga o pop-up de saída
   // (o botão do básico fica de fora: ele só abre o pop-up de upgrade)
-  document.querySelectorAll('a[href^="#checkout"]:not(#btnBasico)').forEach(function(a){
+  document.querySelectorAll('a[href*="pay.cakto.com.br"]:not(#btnBasico)').forEach(function(a){
     a.addEventListener("click", function(){
       converted = true;
       hide();
