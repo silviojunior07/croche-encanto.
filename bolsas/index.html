@@ -85,7 +85,7 @@ section{padding:74px 0;position:relative}
 
 /* barra superior */
 .topbar{background:linear-gradient(90deg,#8E2A35,#A63A46 45%,#8E2A35);color:#FBEFEA;
-  font-size:clamp(.64rem,2.2vw,.86rem);font-weight:800;position:relative;z-index:5}
+  font-size:clamp(.58rem,2vw,.78rem);font-weight:800;position:relative;z-index:5}
 .topbar .wrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:nowrap;
   padding-top:9px;padding-bottom:9px;text-align:center}
 .topbar span{white-space:nowrap}
@@ -113,6 +113,7 @@ section{padding:74px 0;position:relative}
 
 /* hero */
 .hero{padding:34px 0 84px}
+.hero .kicker{font-size:.65rem}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
 .hero h1{font-size:clamp(2.05rem,4.6vw,3.4rem);line-height:1.12;font-weight:800;text-align:center}
 .hero h1 em{color:var(--red)}
@@ -122,10 +123,10 @@ section{padding:74px 0;position:relative}
 .hero-price .price{font-size:3.4rem;margin-top:2px}
 .hero-cta{text-align:center;margin-top:16px}
 .hero-cta .btn{width:min(480px,100%)}
-.trust{display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;margin-top:18px;
-  font-size:.92rem;font-weight:700;color:var(--brown2)}
-.trust span{display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
-.trust svg{width:19px;height:19px;color:var(--red);flex:0 0 auto}
+.hero .trust{display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;margin-top:18px;
+  font-size:.84rem;font-weight:700;color:var(--brown2)}
+.hero .trust span{display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
+.hero .trust svg{width:18px;height:18px;color:var(--red);flex:0 0 auto}
 .secure svg,.pop-secure svg,.price-note svg{width:16px;height:16px;color:var(--red);vertical-align:-3px;margin-right:2px}
 .final .note svg{width:16px;height:16px;color:#F3C6C6;vertical-align:-3px;margin-right:2px}
 .hero-pills{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:22px}
@@ -162,7 +163,7 @@ section{padding:74px 0;position:relative}
   .vsl{width:min(430px,100%)}
   .hero .sub{order:4;font-size:.86rem;margin-top:18px;max-width:30rem}
   .hero-cta{order:5}
-  .trust{order:6}
+  .hero .trust{order:6}
   .hero-pills{order:7}
   .hero{padding:22px 0 64px}
 }
