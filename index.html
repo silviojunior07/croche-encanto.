@@ -489,12 +489,12 @@ section{padding:74px 0;position:relative}
 
 
 .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:920px;margin:34px auto 0}
-.mini{background:var(--paper);border:1.5px solid #f0ddc4;border-radius:16px;padding:18px 20px;
-  display:flex;gap:14px;align-items:flex-start}
-.mini .ic{flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#f7e8d8;color:var(--red2);
-  display:flex;align-items:center;justify-content:center;font-size:1.2rem}
-.mini h4{font-family:"Playfair Display",serif;color:var(--brown);font-size:1.05rem}
-.mini p{font-size:.88rem;color:var(--muted)}
+.mini{background:#fffaf2;border:1px solid #f3e2cf;border-radius:18px;padding:20px;
+  display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 6px 18px rgba(90,36,16,.06)}
+.mini .ic{flex:0 0 40px;width:40px;height:40px;border-radius:11px;background:#f9e0d2;color:var(--red2);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;margin-bottom:14px}
+.mini h4{color:var(--brown);font-size:1.02rem;font-weight:800;line-height:1.25;margin-bottom:6px}
+.mini p{font-size:.92rem;line-height:1.45;color:var(--muted)}
 
 
 /* ---------- para quem ---------- */
@@ -582,7 +582,10 @@ footer p{font-size:.86rem;max-width:42rem;margin:12px auto 0;line-height:1.65}
   .topbar .price{font-size:clamp(.76rem,3.9vw,.88rem)}
   .topbar .hide-s{display:none}
   .who{grid-template-columns:1fr}
-  .mini-grid{grid-template-columns:1fr}
+  .mini-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .mini{padding:16px 14px}
+  .mini h4{font-size:.95rem}
+  .mini p{font-size:.85rem}
   .plan-body{padding:24px 21px 28px}
   .bonus-grid{gap:12px}
   .bonus{border-radius:18px}
@@ -834,6 +837,17 @@ body.pop-open{overflow:hidden}
     <p class="app-note">Você recebe o <strong>link de acesso</strong> logo após a compra e abre o
       mini aplicativo direto no celular, sempre que quiser crochetar.</p>
 
+    <h3 class="bonus-receive-title">E em cada receita você recebe:</h3>
+    <p class="lead" style="margin-top:8px">Tudo explicado dentro do mini aplicativo, do primeiro ponto ao acabamento.</p>
+    <div class="mini-grid">
+      <div class="mini"><span class="ic" aria-hidden="true">☰</span><div><h4>Lista de materiais</h4><p>Fio macio, agulha e botões certos.</p></div></div>
+      <div class="mini"><span class="ic" aria-hidden="true">▦</span><div><h4>Gráfico do ponto</h4><p>Leque, leque baixo e correntinha.</p></div></div>
+      <div class="mini"><span class="ic" aria-hidden="true">✎</span><div><h4>Passo a passo</h4><p>Corpete, saia, mangas e gola.</p></div></div>
+      <div class="mini"><span class="ic" aria-hidden="true">↔</span><div><h4>Medidas por idade</h4><p>Do recém-nascido aos 4 anos, na tabela.</p></div></div>
+      <div class="mini"><span class="ic" aria-hidden="true">◎</span><div><h4>Golinhas e babados</h4><p>Delicados e fáceis de seguir.</p></div></div>
+      <div class="mini"><span class="ic" aria-hidden="true">✦</span><div><h4>Acabamentos</h4><p>Laços, flores e botões.</p></div></div>
+    </div>
+
     <h3 class="bonus-receive-title">No plano completo, você ainda leva 6 bônus:</h3>
     <div class="bonus-grid">
       <article class="bonus">
@@ -920,17 +934,6 @@ body.pop-open{overflow:hidden}
           <div class="foot"><span>Acesso liberado no completo</span><span class="included">INCLUSO GRÁTIS</span></div>
         </div>
       </article>
-    </div>
-
-    <h3 class="bonus-receive-title">E em cada receita você recebe:</h3>
-    <p class="lead" style="margin-top:8px">Tudo explicado dentro do mini aplicativo, do primeiro ponto ao acabamento.</p>
-    <div class="mini-grid">
-      <div class="mini"><span class="ic">🧶</span><div><h4>Lista de materiais</h4><p>Fio macio, agulha e botões certos.</p></div></div>
-      <div class="mini"><span class="ic">▦</span><div><h4>Gráfico do ponto</h4><p>Leque, leque baixo e correntinha.</p></div></div>
-      <div class="mini"><span class="ic">✿</span><div><h4>Passo a passo</h4><p>Corpete, saia, mangas e gola.</p></div></div>
-      <div class="mini"><span class="ic">📏</span><div><h4>Medidas por idade</h4><p>Do recém-nascido aos 4 anos, na tabela.</p></div></div>
-      <div class="mini"><span class="ic">🎀</span><div><h4>Golinhas e babados</h4><p>Delicados e fáceis de seguir.</p></div></div>
-      <div class="mini"><span class="ic">＋</span><div><h4>Acabamentos</h4><p>Laços, flores e botões.</p></div></div>
     </div>
   </div>
 </section>
