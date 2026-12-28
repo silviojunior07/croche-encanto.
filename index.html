@@ -988,7 +988,7 @@ body.pop-open{overflow:hidden}
             <p class="price-old">De <s>R$ 24,90</s> por apenas</p>
             <div class="price"><span class="cur">R$</span> <span class="int">12</span><span class="cents">,90</span></div>
             <p class="price-note">Pagamento único · cerca de R$ 0,16 por receita</p>
-            <a class="btn" href="https://pay.cakto.com.br/37rujo8_1564784" id="btnBasico">Quero as 80 receitas</a>
+            <a class="btn" href="https://pay.cakto.com.br/8boxqzm" id="btnBasico">Quero as 80 receitas</a>
           </div>
           <p class="secure">🔒 Compra segura · Link de acesso no seu e-mail</p>
         </div>
@@ -1020,7 +1020,7 @@ body.pop-open{overflow:hidden}
             <p class="price-old">De <s>R$ 52,90</s> por apenas</p>
             <div class="price"><span class="cur">R$</span> <span class="int">22</span><span class="cents">,90</span></div>
             <p class="price-note">Pagamento único · cerca de R$ 0,29 por receita</p>
-            <a class="btn" href="https://pay.cakto.com.br/8boxqzm">Quero as 80 receitas →</a>
+            <a class="btn" href="https://pay.cakto.com.br/37rujo8_1564784">Quero as 80 receitas →</a>
           </div>
           <p class="secure">🔒 Compra segura · Link de acesso no seu e-mail</p>
         </div>
@@ -1138,10 +1138,10 @@ body.pop-open{overflow:hidden}
         <li><span class="ck">✓</span>Suporte + grupo de alunas</li>
       </ul>
       <p class="price-old">De <s>R$ 22,90</s> por apenas</p>
-      <div class="price"><span class="cur">R$</span> <span class="int">19</span><span class="cents">,90</span></div>
+      <div class="price"><span class="cur">R$</span> <span class="int">17</span><span class="cents">,90</span></div>
       <p class="price-note">Pagamento único · acesso imediato</p>
       <a class="btn pop-cta" href="https://pay.cakto.com.br/qc4xm2v">Quero o completo por R$ 17,90 →</a>
-      <a class="pop-decline" href="https://pay.cakto.com.br/37rujo8_1564784">Não, quero só o básico por R$ 12,90</a>
+      <a class="pop-decline" href="https://pay.cakto.com.br/8boxqzm">Não, quero só o básico por R$ 12,90</a>
       <p class="pop-secure">🔒 Compra segura · Garantia de 7 dias</p>
     </div>
   </div>
@@ -1296,21 +1296,24 @@ body.pop-open{overflow:hidden}
     if (hit) openUpgrade(e);
   }, true);
 
-  // 2) Saída: uma única vez por visita, ao tentar sair do site
+  // Botões internos da página (hero/final): só rolam até os planos,
+  // sem navegar nem mexer no histórico — nunca abrem o pop-up de saída.
+  document.querySelectorAll('a[href="#planos"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      var alvo = document.getElementById("planos");
+      if (alvo) alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // 2) Saída: uma única vez por visita, só ao tentar sair de verdade
+  // (botão/gesto de voltar). Clique em botão da página nunca abre.
   function tryExit(){
     if (exitShown || converted || (openPop && !openPop.hidden)) return;
     if (Date.now() - pageStart < 1500) return;
     exitShown = true;
     show(exitPop);
   }
-
-  // Computador: mouse saindo da janela pelo topo (rumo a fechar/trocar de aba)
-  document.addEventListener("mouseout", function(e){
-    if (!e.relatedTarget && e.clientY <= 20) tryExit();
-  });
-  document.documentElement.addEventListener("mouseleave", function(e){
-    if (e.clientY <= 20) tryExit();
-  });
 
   // Botão/gesto de voltar (celular e computador): segura a saída uma vez para
   // mostrar a oferta de R$ 9,90; depois de fechada, o próximo voltar sai de
@@ -1345,27 +1348,9 @@ body.pop-open{overflow:hidden}
     }
   });
 
-  // Celular: rolagem rápida para cima até perto do topo depois de descer
-  var lastY = window.scrollY, lastT = Date.now(), maxY = window.scrollY;
-  window.addEventListener("scroll", function(){
-    var y = window.scrollY, now = Date.now();
-    if (y > maxY) maxY = y;
-    armBackTrap();
-    if (touchDevice && maxY > 900 && y < 200 && lastY > y) {
-      var velocity = (lastY - y) / Math.max(now - lastT, 1); // px por ms
-      if (velocity > 0.9) tryExit();
-    }
-    lastY = y; lastT = now;
-  }, { passive: true });
-  setTimeout(armBackTrap, 3000);
+  // Rolagem só arma a trava do botão de voltar; nunca abre a saída.
+  window.addEventListener("scroll", armBackTrap, { passive: true });
 
-  // Saiu para outro aplicativo/aba e voltou: mostra a oferta especial uma vez
-  var hiddenAt = 0;
-  document.addEventListener("visibilitychange", function(){
-    if (document.hidden) { hiddenAt = Date.now(); return; }
-    if (hiddenAt && Date.now() - hiddenAt > 800 && Date.now() - pageStart > 8000) tryExit();
-    hiddenAt = 0;
-  });
 })();
 </script>
 </body>
