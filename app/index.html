@@ -113,6 +113,20 @@ section{padding:26px 0 6px}
 .module-card .open{margin-top:auto;padding-top:10px;color:var(--terra);font-weight:900;font-size:.9rem}
 .module-main:active,.module-card:active{transform:scale(.99)}
 
+
+/* aulas em vídeo (YouTube) */
+.aulas{margin:2px 0 20px}
+.aulas-row{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.aula{flex:0 0 min(78vw,340px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.aula .vid{position:relative;aspect-ratio:16/9;background:#000}
+.aula .vid img,.aula .vid iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.aula .play{position:absolute;inset:0;width:100%;border:0;background:rgba(0,0,0,.18);display:grid;place-items:center;cursor:pointer}
+.aula .play span{width:58px;height:58px;border-radius:50%;background:rgba(181,80,47,.95);color:#fff;display:grid;place-items:center;font-size:1.35rem;padding-left:4px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.aula .bd{padding:11px 13px 13px}
+.aula .n{font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--caramelo)}
+.aula h3{font-size:.98rem;color:var(--ink);line-height:1.3;margin:2px 0 6px}
+.aula a{color:var(--terra);font-weight:900;font-size:.84rem;text-decoration:none}
+
 /* busca e filtros */
 .search{display:flex;gap:10px;margin:6px 0 12px}
 .search input{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:13px 18px;font-size:1rem;font-family:inherit;color:var(--ink);min-height:50px;min-width:0}
@@ -927,6 +941,19 @@ function bonusCard(b){
   return '<button class="bonus" data-bonus="'+b.n+'"><img src="'+IMAGES[b.img]+'" alt="'+esc(b.t)+'">'+
   '<span><span class="n">Bônus '+b.n+' · liberado</span><h3>'+esc(b.t)+'</h3><p>'+esc(b.d)+'</p></span><span class="go">›</span></button>';
 }
+
+var AULAS=[{"id": "vQXakmG7HRA", "t": "Vestidinho de crochê para bebê — RN a 3 meses (Modelo Eva)"}, {"id": "fuEbEJgbYY8", "t": "Vestidinho em crochê para bebê — Prof. Simone Eleotério"}, {"id": "jfTft7HmIjI", "t": "Vestidinho de crochê 0 a 3 meses"}, {"id": "3U_FEDSC1EY", "t": "Vestido de crochê infantil super lindo — Prof. Simone Eleotério"}, {"id": "UNCM_jIQMF8", "t": "Vestidinho em crochê para bebê — Simone Eleotério"}, {"id": "PH_ADFCLQUI", "t": "Vestidinho Princesa 1 a 3 meses — Prof. Simone Eleotério"}, {"id": "AOYCILn61z8", "t": "Vestido de bebê Cléa em crochê — Simone Eleotério"}, {"id": "3177oLpj6JM", "t": "Vestido salopete em crochê — Prof. Simone Eleotério"}, {"id": "EQ4zz25UFqQ", "t": "Vestido salopete 1 a 6 anos — Prof. Simone Eleotério"}, {"id": "Qx9WxTolz7I", "t": "Vestido Baby Pop — Simone Eleotério"}];
+function aulasHTML(){
+  return '<div class="aulas"><div class="sec-head"><div><h2>Aulas em vídeo</h2><p>10 aulas de vestidinhos de crochê · arraste pro lado e toque pra assistir</p></div></div>'+
+  '<div class="aulas-row">'+AULAS.map(function(v,i){
+    var n=("0"+(i+1)).slice(-2);
+    return '<article class="aula"><div class="vid" data-vidbox="'+v.id+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="'+esc(v.t)+'">'+
+    '<button class="play" data-video="'+v.id+'" aria-label="Assistir Aula '+n+': '+esc(v.t)+'"><span>▶</span></button></div>'+
+    '<div class="bd"><span class="n">Aula '+n+'</span><h3>'+esc(v.t)+'</h3>'+
+    '<a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener">Abrir no YouTube ›</a></div></article>';
+  }).join("")+'</div></div>';
+}
+
 function listHTML(){
   var cats=[["todos","Todos"],["classico","Clássicos"],["festa","Festa"],["batizado","Batizado"],["diaadia","Dia a dia"]];
   var diffs=[["todos","Todos os níveis"],["Iniciante","Iniciante"],["Intermediário","Intermediário"],["Avançado","Avançado"]];
@@ -936,7 +963,7 @@ function listHTML(){
     if(state.q&&d.name.toLowerCase().indexOf(state.q.toLowerCase())<0)return false;
     return true});
   return '<button class="back" data-nav="home">← Voltar aos módulos</button>'+
-  '<section style="padding-top:2px"><div class="sec-head"><div><h2>Módulo de receitas</h2><p>'+list.length+' receita'+(list.length===1?"":"s")+' de vestidinhos · toque para abrir o passo a passo completo</p></div></div>'+
+  '<section style="padding-top:2px">'+aulasHTML()+'<div class="sec-head"><div><h2>Módulo de receitas</h2><p>'+list.length+' receita'+(list.length===1?"":"s")+' de vestidinhos · toque para abrir o passo a passo completo</p></div></div>'+
   '<div class="search"><input id="q" type="search" placeholder="Buscar pelo nome: girassol, batizado, rosa..." value="'+esc(state.q)+'" aria-label="Buscar vestidinho"></div>'+
   '<div class="chips">'+cats.map(function(c){return '<button class="chip'+(state.cat===c[0]?" on":"")+'" data-cat="'+c[0]+'">'+c[1]+"</button>"}).join("")+'</div>'+
   '<div class="chips">'+diffs.map(function(c){return '<button class="chip'+(state.diff===c[0]?" on":"")+'" data-diff="'+c[0]+'">'+c[1]+"</button>"}).join("")+'</div>'+
@@ -1596,6 +1623,10 @@ function go(view){state.view=view;render()}
 document.addEventListener("click",function(e){
   var t=e.target;
   if(t.closest("[data-placeholder]")){toast("O link do grupo de alunas será colocado aqui em breve");return}
+  var vid=t.closest("[data-video]");
+  if(vid){var box=vid.closest("[data-vidbox]");var vidId=vid.getAttribute("data-video");
+    if(box)box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+vidId+'?autoplay=1&rel=0" title="Aula em vídeo de vestidinho de crochê" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    return}
   var fav=t.closest("[data-fav]");
   if(fav){e.stopPropagation();var i=+fav.getAttribute("data-fav");
     if(state.favs[i]){delete state.favs[i];toast("Removido dos favoritos")}else{state.favs[i]=1;toast("Guardado nos favoritos ♥")}
