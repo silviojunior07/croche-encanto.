@@ -1070,9 +1070,8 @@ body.pop-open{overflow:hidden}
   // Botão/gesto de voltar (celular e computador): segura a saída uma vez para
   // mostrar a oferta de R$ 9,90; depois de fechada, o próximo voltar sai de
   // verdade. Uma trava entra já na abertura da página e outra na primeira
-  // interação de verdade (toque, clique ou tecla). Rolagem NÃO arma a trava:
-  // o Chrome ignora trava criada só com rolagem/sem interação e o voltar
-  // saía direto, sem mostrar a oferta.
+  // interação de verdade (toque, clique ou tecla) e outra na primeira
+  // rolagem/toque de rolagem, para quem só desce a página sem clicar.
   var trapPushes = 0;
   function pushTrap(){
     try { history.pushState({ crocheExitTrap: ++trapPushes }, ""); } catch (err) {}
@@ -1086,6 +1085,20 @@ body.pop-open{overflow:hidden}
   }
   ["pointerdown", "touchend", "click", "keydown"].forEach(function(evt){
     document.addEventListener(evt, armOnActivation, { passive: true });
+  });
+  // Quem só desce a página sem clicar também precisa da trava: rolagem e
+  // toque de rolagem armam (uma vez, em trava separada da de clique para
+  // não bloquear a armação por ativação), sem abrir o pop-up na rolagem —
+  // quem mostra a oferta é o botão/gesto de voltar.
+  var scrollArmed = false;
+  function armOnScroll(){
+    if (scrollArmed || exitShown || converted) return;
+    scrollArmed = true;
+    pushTrap();
+  }
+  window.addEventListener("scroll", armOnScroll, { passive: true });
+  ["touchstart", "touchmove", "wheel"].forEach(function(evt){
+    document.addEventListener(evt, armOnScroll, { passive: true });
   });
 
   window.addEventListener("popstate", function(){
