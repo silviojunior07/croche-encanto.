@@ -1343,6 +1343,10 @@ body.pop-open{overflow:hidden}
   // a trava arma nos eventos que são ativação de verdade no celular
   // (touchend/pointerup/click) e em fase de captura, para valer também no
   // toque em botão que interrompe a propagação do clique (plano básico).
+  // A trava também arma na primeira rolagem/toque de rolagem
+  // (scroll/touchstart/touchmove/wheel), sem abrir pop-up nenhum na rolagem:
+  // é só deixar a trava pronta para o voltar mostrar a oferta. Uma trava só:
+  // o primeiro desses eventos arma e os seguintes não empilham entradas.
   var trapPushes = 0;
   function pushTrap(){
     try { history.pushState({ crocheExitTrap: ++trapPushes }, ""); } catch (err) {}
@@ -1354,7 +1358,8 @@ body.pop-open{overflow:hidden}
     activationArmed = true;
     pushTrap();
   }
-  ["touchend", "pointerup", "click", "keydown"].forEach(function(evt){
+  ["touchend", "pointerup", "click", "keydown",
+   "scroll", "touchstart", "touchmove", "wheel"].forEach(function(evt){
     document.addEventListener(evt, armOnActivation, { passive: true, capture: true });
   });
 
