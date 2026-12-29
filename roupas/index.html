@@ -702,18 +702,78 @@ footer p{font-size:12.5px;line-height:1.7;color:var(--texto2);max-width:620px;ma
   [upgrade,saida].forEach(function(el){
     el.addEventListener('click',function(e){if(e.target===el)fechar(el);});
   });
+  // Saída: uma única vez por visita, só ao tentar sair de verdade
+  // (botão/gesto de voltar, ou mouse saindo pelo topo no computador).
+  // Clique em botão da página, rolagem e troca de aba nunca abrem.
+  var convertido=false; // clicou num checkout: não interromper com a saída
+  var inicioPagina=Date.now();
+  var aparelhoToque=window.matchMedia&&window.matchMedia('(pointer: coarse)').matches;
   function tentarSaida(){
-    if(saidaMostrado||upgrade.classList.contains('aberto'))return;
+    if(saidaMostrado||convertido||upgrade.classList.contains('aberto')||saida.classList.contains('aberto'))return false;
     saidaMostrado=true;abrir(saida);
+    return true;
   }
-  document.addEventListener('mouseleave',function(e){if(e.clientY<=8)tentarSaida();});
-  var ultimoY=window.scrollY,desceu=false;
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY;
-    if(y>700)desceu=true;
-    if(desceu&&y<120&&ultimoY-y>60)tentarSaida();
-    ultimoY=y;
-  },{passive:true});
+  // Botões internos (hero/final): só rolam até os planos, sem navegar nem
+  // mexer no histórico — nunca abrem o pop-up de saída.
+  document.querySelectorAll('a[href="#planos"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var alvo=document.getElementById('planos');
+      if(alvo)alvo.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  // Clique que segue para um checkout desliga o pop-up de saída
+  // (o botão do básico fica de fora: ele só abre o pop-up de upgrade).
+  document.querySelectorAll('a[href^="#checkout"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      convertido=true;fechar(upgrade);fechar(saida);
+    });
+  });
+  // Botão/gesto de voltar (celular e computador), padrão dos vestidos:
+  // segura a saída uma vez para mostrar a oferta; depois de fechada, o
+  // próximo voltar sai de verdade. Uma trava entra já na abertura da
+  // página e outra na primeira interação de verdade (toque, clique ou
+  // tecla). Rolagem NÃO arma a trava.
+  var travas=0;
+  function empurrarTrava(){
+    try{history.pushState({crocheExitTrap:++travas},'');}catch(err){}
+  }
+  empurrarTrava();
+  var travaInteracao=false;
+  function armarNaInteracao(){
+    if(travaInteracao||saidaMostrado||convertido)return;
+    travaInteracao=true;
+    empurrarTrava();
+  }
+  ['pointerdown','touchend','click','keydown'].forEach(function(evt){
+    document.addEventListener(evt,armarNaInteracao,{passive:true});
+  });
+  window.addEventListener('popstate',function(){
+    if(upgrade.classList.contains('aberto')||saida.classList.contains('aberto')){
+      var eraSaida=saida.classList.contains('aberto');
+      fechar(upgrade);fechar(saida);
+      if(!eraSaida&&!saidaMostrado&&!convertido)empurrarTrava();
+      else history.back();
+      return;
+    }
+    if(tentarSaida())empurrarTrava();
+    else history.back();
+  });
+  // Voltou do checkout para esta página (cache do navegador): a oferta de
+  // saída volta a poder aparecer no próximo voltar.
+  window.addEventListener('pageshow',function(e){
+    if(e.persisted){
+      convertido=false;
+      if(!saidaMostrado)empurrarTrava();
+    }
+  });
+  // Computador: mouse saindo pelo topo da janela é tentativa de sair.
+  // No celular não existe isso — lá vale o botão/gesto de voltar.
+  if(!aparelhoToque){
+    document.addEventListener('mouseleave',function(e){
+      if(e.clientY<=0&&Date.now()-inicioPagina>=2000)tentarSaida();
+    });
+  }
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'){fechar(upgrade);fechar(saida);}
   });
