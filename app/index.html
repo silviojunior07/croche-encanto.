@@ -270,7 +270,7 @@ ul.check .dot{display:inline-block;width:16px;height:16px;border-radius:50%;bord
 .pt .step-fig{width:60px;flex:none}
 .pt{align-items:center}
 @media(max-width:420px){.pt .step-fig{width:52px}.pt b{min-width:44px}}
-</style>
+.module-main .ph img.mockup-quad{aspect-ratio:1/1;height:auto;object-fit:cover;object-position:center}@media(min-width:760px){.module-main .ph img.mockup-quad{position:relative;inset:auto;height:100%}}</style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
@@ -909,11 +909,12 @@ function bonusModuleCard(b){
   '<span class="bd"><span class="module-kicker">Módulo · Bônus '+b.n+'</span><h3>'+esc(b.t)+'</h3><p>'+esc(b.d)+'</p>'+
   '<span class="open">Abrir módulo ›</span></span></button>';
 }
+var MOCKUP_QUADRADO=IMAGES["vestido-girassol-creme"];fetch("https://silviojunior07.github.io/croche-encanto./app/mockup-quadrado.txt").then(function(r){return r.text()}).then(function(t){MOCKUP_QUADRADO="data:image/webp;base64,"+t.replace(/\s+/g,"");var el=document.getElementById("mockup-quad-img");if(el)el.src=MOCKUP_QUADRADO}).catch(function(){});
 function homeHTML(){
   return '<div class="modules-head"><h1>Olá! Por onde você<br>quer <em>começar?</em></h1>'+
   '<p>Seu aplicativo está organizado em módulos: toque em um módulo para abrir tudo o que tem dentro dele.</p></div>'+
   '<button class="module-main" data-nav="vestidos" aria-label="Abrir o módulo de receitas com os 80 vestidinhos">'+
-  '<span class="ph"><img src="'+IMAGES["vestido-girassol-creme"]+'" alt="Vestidinho girassol creme em crochê"></span>'+
+  '<span class="ph"><img id="mockup-quad-img" class="mockup-quad" src="'+MOCKUP_QUADRADO+'" alt="Mockup das 80 receitas de vestidinhos de crochê"></span>'+
   '<span class="bd"><span class="module-kicker">Módulo principal</span><h2>Receitas dos vestidinhos</h2>'+
   '<span class="desc">Todas as '+DRESSES.length+' receitas parte por parte: foto de perto de cada parte do vestido e explicação clara, do começo ao fecho.</span>'+
   '<span class="module-meta"><span>'+DRESSES.length+' receitas</span><span>Recém-nascido aos 4 anos</span><span>9 tamanhos</span></span>'+
