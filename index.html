@@ -1336,9 +1336,13 @@ body.pop-open{overflow:hidden}
   // Botão/gesto de voltar (celular e computador): segura a saída uma vez para
   // mostrar a oferta de R$ 9,90; depois de fechada, o próximo voltar sai de
   // verdade. Uma trava entra já na abertura da página e outra na primeira
-  // interação de verdade (toque, clique ou tecla). Rolagem NÃO arma a trava:
-  // o Chrome ignora trava criada só com rolagem/sem interação e o voltar
-  // saía direto, sem mostrar a oferta — era esse o defeito.
+  // ativação de verdade. ATENÇÃO ao defeito corrigido aqui: "pointerdown" de
+  // toque e rolagem NÃO são ativação para o Chrome — ele pula (history
+  // manipulation intervention) as entradas de histórico de página que nunca
+  // recebeu ativação, e o voltar saía direto sem disparar popstate. Por isso
+  // a trava arma nos eventos que são ativação de verdade no celular
+  // (touchend/pointerup/click) e em fase de captura, para valer também no
+  // toque em botão que interrompe a propagação do clique (plano básico).
   var trapPushes = 0;
   function pushTrap(){
     try { history.pushState({ crocheExitTrap: ++trapPushes }, ""); } catch (err) {}
@@ -1350,8 +1354,8 @@ body.pop-open{overflow:hidden}
     activationArmed = true;
     pushTrap();
   }
-  ["pointerdown", "touchend", "click", "keydown"].forEach(function(evt){
-    document.addEventListener(evt, armOnActivation, { passive: true });
+  ["touchend", "pointerup", "click", "keydown"].forEach(function(evt){
+    document.addEventListener(evt, armOnActivation, { passive: true, capture: true });
   });
 
   window.addEventListener("popstate", function(){
@@ -1366,12 +1370,17 @@ body.pop-open{overflow:hidden}
     else history.back();
   });
 
-  // Voltou do checkout para esta página (cache do navegador): a oferta de
-  // saída volta a poder aparecer no próximo voltar.
+  // Voltou para esta página pelo cache do navegador (bfcache), ex.: voltou
+  // do checkout ou reentrou na página: é uma visita nova, então a oferta de
+  // saída volta a poder aparecer uma vez no próximo voltar. Sem zerar
+  // exitShown aqui, quem já tinha visto a oferta nesta mesma instância da
+  // página nunca mais via — o voltar saía direto, sem pop-up.
   window.addEventListener("pageshow", function(e){
     if (e.persisted) {
       converted = false;
-      if (!exitShown) pushTrap();
+      exitShown = false;
+      activationArmed = false;
+      pushTrap();
     }
   });
 
