@@ -732,8 +732,10 @@ footer p{font-size:12.5px;line-height:1.7;color:var(--texto2);max-width:620px;ma
   // Botão/gesto de voltar (celular e computador), padrão dos vestidos:
   // segura a saída uma vez para mostrar a oferta; depois de fechada, o
   // próximo voltar sai de verdade. Uma trava entra já na abertura da
-  // página e outra na primeira interação de verdade (toque, clique ou
-  // tecla). Rolagem NÃO arma a trava.
+  // página e outra na primeira interação (toque, clique, tecla ou
+  // rolagem/toque de rolagem). Rolar só arma a trava uma vez, sem abrir
+  // o pop-up — quem abre é o voltar. Sem armar na rolagem, quem entra,
+  // desce a página sem clicar e volta saía direto, sem ver a oferta.
   var travas=0;
   function empurrarTrava(){
     try{history.pushState({crocheExitTrap:++travas},'');}catch(err){}
@@ -745,9 +747,10 @@ footer p{font-size:12.5px;line-height:1.7;color:var(--texto2);max-width:620px;ma
     travaInteracao=true;
     empurrarTrava();
   }
-  ['pointerdown','touchend','click','keydown'].forEach(function(evt){
+  ['pointerdown','touchstart','touchend','touchmove','click','keydown','scroll','wheel'].forEach(function(evt){
     document.addEventListener(evt,armarNaInteracao,{passive:true});
   });
+  window.addEventListener('scroll',armarNaInteracao,{passive:true});
   window.addEventListener('popstate',function(){
     if(upgrade.classList.contains('aberto')||saida.classList.contains('aberto')){
       var eraSaida=saida.classList.contains('aberto');
