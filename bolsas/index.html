@@ -480,19 +480,19 @@ body.pop-open{overflow:hidden}
     max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;
     -webkit-overflow-scrolling:touch;border-radius:22px}
   .pop-close{top:8px;right:8px;width:34px;height:34px}
-  .pop-photo{min-height:clamp(96px,16dvh,150px)}
+  .pop-photo{min-height:clamp(88px,14dvh,140px)}
   .pop-photo .seal-badge{left:10px;bottom:10px;width:62px;height:62px}
   .pop-photo .seal-badge b{font-size:1.1rem}
   .pop-photo .seal-badge small{font-size:.58rem}
-  .pop-body{padding:16px 18px 14px}
+  .pop-body{padding:14px 18px 12px}
   .pop-badge{font-size:.72rem;padding:5px 12px}
   .pop-body h2{font-size:1.3rem;line-height:1.15;margin-top:8px}
   .pop-text{font-size:.84rem;line-height:1.4;margin-top:8px}
-  .pop-bonus{margin:10px auto 2px;gap:4px}
+  .pop-bonus{margin:10px auto 2px;gap:3px}
   .pop-bonus li{font-size:.84rem;line-height:1.25;gap:7px}
   .pop-bonus .ck{width:18px;height:18px}
   .pop-body .price-old{font-size:.92rem;line-height:1.3;margin-top:10px}
-  .pop-body .price{font-size:2.5rem}
+  .pop-body .price{font-size:2.35rem}
   .pop-body .price-note{font-size:.82rem;line-height:1.3}
   .pop-cta{min-height:50px;margin-top:10px;padding:12px;font-size:.82rem}
   .pop-decline{margin-top:6px;padding:5px 10px;min-height:30px;font-size:.84rem}
@@ -1047,68 +1047,75 @@ body.pop-open{overflow:hidden}
     if (hit) openUpgrade(e);
   }, true);
 
+  // Botões internos da página (hero/final): só rolam até os planos,
+  // sem navegar nem mexer no histórico — nunca abrem o pop-up de saída.
+  document.querySelectorAll('a[href="#planos"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      var alvo = document.getElementById("planos");
+      if (alvo) alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // 2) Saída: uma única vez por visita, só ao tentar sair de verdade
+  // (botão/gesto de voltar, ou mouse saindo pelo topo no computador).
+  // Clique em botão da página, rolagem e troca de aba nunca abrem.
   function tryExit(){
-    if (exitShown || converted || (openPop && !openPop.hidden)) return;
-    if (Date.now() - pageStart < 1500) return;
+    if (exitShown || converted || (openPop && !openPop.hidden)) return false;
     exitShown = true;
     show(exitPop);
+    return true;
   }
 
-  document.addEventListener("mouseout", function(e){
-    if (!e.relatedTarget && e.clientY <= 20) tryExit();
-  });
-  document.documentElement.addEventListener("mouseleave", function(e){
-    if (e.clientY <= 20) tryExit();
-  });
-
-  var trapArmed = false;
+  // Botão/gesto de voltar (celular e computador): segura a saída uma vez para
+  // mostrar a oferta de R$ 9,90; depois de fechada, o próximo voltar sai de
+  // verdade. Uma trava entra já na abertura da página e outra na primeira
+  // interação de verdade (toque, clique ou tecla). Rolagem NÃO arma a trava:
+  // o Chrome ignora trava criada só com rolagem/sem interação e o voltar
+  // saía direto, sem mostrar a oferta.
+  var trapPushes = 0;
   function pushTrap(){
-    try { history.pushState({ crocheExitTrap: 1 }, ""); } catch (err) {}
+    try { history.pushState({ crocheExitTrap: ++trapPushes }, ""); } catch (err) {}
   }
-  function armBackTrap(){
-    if (trapArmed || exitShown || converted) return;
-    trapArmed = true;
+  pushTrap();
+  var activationArmed = false;
+  function armOnActivation(){
+    if (activationArmed || exitShown || converted) return;
+    activationArmed = true;
     pushTrap();
   }
-  ["pointerdown", "touchstart", "click", "keydown"].forEach(function(evt){
-    document.addEventListener(evt, armBackTrap, { passive: true });
+  ["pointerdown", "touchend", "click", "keydown"].forEach(function(evt){
+    document.addEventListener(evt, armOnActivation, { passive: true });
   });
+
   window.addEventListener("popstate", function(){
-    if (!trapArmed) return;
     if (openPop && !openPop.hidden) {
       var wasExit = openPop === exitPop;
       hide();
       if (!wasExit && !exitShown && !converted) pushTrap();
+      else history.back();
       return;
     }
-    if (!exitShown && !converted && Date.now() - pageStart >= 1500) {
-      exitShown = true;
-      show(exitPop);
-      pushTrap();
-    } else {
-      history.back();
+    if (tryExit()) pushTrap();
+    else history.back();
+  });
+
+  // Voltou do checkout para esta página (cache do navegador): a oferta de
+  // saída volta a poder aparecer no próximo voltar.
+  window.addEventListener("pageshow", function(e){
+    if (e.persisted) {
+      converted = false;
+      if (!exitShown) pushTrap();
     }
   });
 
-  var lastY = window.scrollY, lastT = Date.now(), maxY = window.scrollY;
-  window.addEventListener("scroll", function(){
-    var y = window.scrollY, now = Date.now();
-    if (y > maxY) maxY = y;
-    armBackTrap();
-    if (touchDevice && maxY > 900 && y < 200 && lastY > y) {
-      var velocity = (lastY - y) / Math.max(now - lastT, 1);
-      if (velocity > 0.9) tryExit();
-    }
-    lastY = y; lastT = now;
-  }, { passive: true });
-  setTimeout(armBackTrap, 3000);
-
-  var hiddenAt = 0;
-  document.addEventListener("visibilitychange", function(){
-    if (document.hidden) { hiddenAt = Date.now(); return; }
-    if (hiddenAt && Date.now() - hiddenAt > 800 && Date.now() - pageStart > 8000) tryExit();
-    hiddenAt = 0;
-  });
+  // Computador: mouse saindo pelo topo da janela é tentativa de sair.
+  // No celular não existe isso — lá vale o botão/gesto de voltar.
+  if (!touchDevice) {
+    document.addEventListener("mouseleave", function(e){
+      if (e.clientY <= 0 && Date.now() - pageStart >= 2000) tryExit();
+    });
+  }
 })();
 </script>
 </body>
