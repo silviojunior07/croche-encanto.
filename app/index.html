@@ -526,7 +526,7 @@ var BONUS=[
  {n:3,img:"bonus-3-sapatinhos",t:"Sapatinhos, faixinhas e touquinhas",d:"Receitas do conjuntinho completo para combinar com cada vestido."},
  {n:4,img:"bonus-4-embalagem",t:"Guia de Embalagem que Encanta",d:"Como apresentar e vender suas peças: embalagem de presente que faz a cliente pagar mais."},
  {n:5,img:"bonus-5-precificacao",t:"Guia de precificação e vendas",d:"Monte o preço certo da encomenda, com calculadora pronta."},
- {n:6,img:"bonus-6-suporte-grupo",t:"Suporte Exclusivo + Grupo de Alunas",d:"Ajuda quando travar numa receita e um grupo fechado só de alunas para trocar ideias."}
+ {n:6,img:"bonus-6-suporte-grupo",t:"Suporte Exclusivo + Grupo de Alunas",d:"Em breve: já já vai estar disponível aqui dentro do aplicativo."}
 ];
 var state={view:"home",cat:"todos",diff:"todos",q:"",favs:{},size:"6m",done:{},bonus:null,dress:null};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -946,7 +946,7 @@ function homeHTML(){
   '<span class="desc">Todas as '+DRESSES.length+' receitas parte por parte: foto de perto de cada parte do vestido e explicação clara, do começo ao fecho.</span>'+
   '<span class="module-meta"><span>'+DRESSES.length+' receitas</span><span>Recém-nascido aos 4 anos</span><span>9 tamanhos</span></span>'+
   '<span class="module-open">Abrir as '+DRESSES.length+' receitas ›</span></span></button>'+
-  '<section><div class="sec-head"><div><h2>Módulos dos bônus</h2><p>Os 6 bônus do plano completo, liberados aqui dentro</p></div></div>'+
+  '<section><div class="sec-head"><div><h2>Módulos dos bônus</h2><p>Os 6 bônus do plano completo, aqui dentro do aplicativo</p></div></div>'+
   '<div class="module-grid">'+BONUS.map(bonusModuleCard).join("")+'</div></section>'+
   '<footer>Crochê Encanto · feito à mão com amor<br>80 vestidinhos com receita completa, do recém-nascido aos 4 anos.</footer>';
 }
@@ -1488,7 +1488,7 @@ function recipeHTML(i){
 /* ===== bônus: conteúdo completo ===== */
 function bonusHead(b){return '<button class="back" data-nav="bonus">← Voltar aos módulos dos bônus</button>'+
  '<div class="detail-hero"><div class="ph"><img src="'+IMAGES[b.img]+'" alt="'+esc(b.t)+'"></div>'+
- '<div><p style="font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--caramelo);font-size:.78rem">Bônus '+b.n+' · liberado</p>'+
+ '<div><p style="font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--caramelo);font-size:.78rem">Bônus '+b.n+' · '+(b.n===6?'em breve':'liberado')+'</p>'+
  '<h1>'+esc(b.t)+'</h1><p class="desc">'+esc(b.d)+'</p></div></div>'}
 var BONUS_HTML={
 1:function(b){var aulas=[
@@ -1500,7 +1500,7 @@ var BONUS_HTML={
  ["Como ler a receita e o gráfico","Nas receitas do aplicativo, as contagens já vêm calculadas por tamanho. No gráfico, cada símbolo é um ponto e a leitura é de baixo para cima. Antes de começar, leia a receita inteira uma vez: saber onde vai chegar evita desmanchar no meio."],
  ["A amostra: 10 minutos que salvam a peça","Faça 22 pa × 10 carreiras e meça: precisa dar 10 × 10 cm. Maior que isso, agulha menor; menor, agulha maior. Sem amostra, o tamanho recém-nascido pode vestir 6 meses — ou não passar na cabeça."],
  ["Acabamento que parece peça de loja","Esconda as pontas com agulha de tapeçaria indo e voltando pelo avesso, lave a peça pronta à mão, abra no formato sobre a toalha e deixe secar à sombra. Esse ritual simples é o que separa o 'feito em casa' do 'feito à mão com amor'."]];
- return bonusHead(b)+'<div class="panel"><h2>Aulas guiadas, na ordem</h2><p>Faça uma aula por vez, com fio e agulha na mão. Ao terminar a aula 8, você já consegue fazer qualquer vestidinho do aplicativo marcado como <b>Iniciante</b>.</p>'+
+ return bonusHead(b)+'<div class="panel"><h2>▶ Comece por aqui: 26 aulas em vídeo</h2><p>Estas são as <b>26 aulas em vídeo de vestidinhos</b> do aplicativo, reunidas neste bônus para você assistir sem procurar: arraste para o lado, toque na capa e a aula roda inteira aqui dentro. Elas também ficam no início do módulo de receitas — é a mesma área, sem conteúdo duplicado.</p><p>Depois, faça as <b>8 aulas guiadas</b> logo abaixo, na ordem: elas ensinam a base (fio, pontos, amostra e acabamento) para você acompanhar qualquer vídeo e qualquer receita sem travar.</p></div>'+aulasHTML()+'<div class="panel"><h2>Aulas guiadas, na ordem</h2><p>Faça uma aula por vez, com fio e agulha na mão. Ao terminar a aula 8, você já consegue fazer qualquer vestidinho do aplicativo marcado como <b>Iniciante</b>.</p>'+
  aulas.map(function(a,i){return '<div class="aula"><div class="num">'+(i+1)+'</div><div><h3>'+a[0]+'</h3><p>'+a[1]+'</p></div></div>'}).join("")+
  '<div class="tip"><b>Primeiro projeto sugerido:</b> o <b>Rosa de golinha</b> ou o <b>Vermelho melancia</b> — pala simples, saia em ponto V e resultado lindo já na primeira peça.</div></div>'},
 2:function(b){return bonusHead(b)+'<div class="panel"><h2>Onde comprar pagando menos</h2>'+
@@ -1515,9 +1515,17 @@ var BONUS_HTML={
  '<li>Compre <b>1 novelo a mais</b> do que a receita pede. Sobrar fio é barato; faltar no meio e não achar a cor é o prejuízo de verdade.</li>'+
  '<li>Para vender peças, formalize-se como <b>MEI</b>: muitos distribuidores só liberam preço de atacado com CNPJ, e o MEI de artesã custa pouco por mês.</li>'+
  '<li>Monte sua tabelinha: anote loja, fio, metragem, preço e frete. Em 3 compras você já sabe onde cada fio sai mais barato.</li></ul>'+
- '<div class="warn"><b>Desconfie</b> de fio muito abaixo do preço sem marca nem rótulo: costuma ser fio áspero ou que solta tinta — em peça de bebê, não vale o risco.</div></div>'},
+ '<h3>Lista de compras pronta (o que procurar e onde costuma sair mais barato)</h3><ul>'+
+  '<li><b>Fio de algodão fino para bebê</b> — tex 295 a 400, 100% algodão mercerizado, mesmo lote: pacote fechado em distribuidor de armarinhos ou kit em marketplace (compare preço por metro, com frete).</li>'+
+  '<li><b>Agulhas 2,5 mm e 3,5 mm, agulha de tapeçaria, marcadores e fita métrica</b> — armarinho grande ou kit em marketplace; compre uma agulha reserva do tamanho que você mais usa.</li>'+
+  '<li><b>Botões pequenos, fita de cetim nº 5 e nº 9, pérolas/meias-pérolas e elástico fino</b> — pacote em distribuidor; confira se o botão passa fácil na casinha antes de comprar em quantidade.</li>'+
+  '<li><b>Meia de seda para faixinhas</b> — armarinho ou marketplace, em pacote com várias cores neutras.</li>'+
+  '<li><b>Embalagem (caixa kraft, papel de seda, tag, sachê)</b> — papelaria/atacado de embalagens ou marketplace em kit com 10 ou mais; é o material do Bônus 4.</li>'+
+  '<li><b>Antes de fechar qualquer compra:</b> confira metragem e tex no rótulo, lote igual, frete somado e prazo. Sem telefone ou loja indicados aqui de propósito: preço e estoque mudam toda semana, e a comparação acima é o que garante o menor custo na sua cidade.</li></ul>'+
+  '<div class="warn"><b>Desconfie</b> de fio muito abaixo do preço sem marca nem rótulo: costuma ser fio áspero ou que solta tinta — em peça de bebê, não vale o risco.</div></div>'},
 3:function(b){return bonusHead(b)+
- '<div class="panel"><h2>👟 Sapatinhos combinando</h2><p>Faça na mesma cor do vestido ou na cor de detalhe. Tamanhos: recém-nascido (sola 8 cm), 3–6 meses (9,5 cm), 6–12 meses (11 cm).</p>'+
+ '<div class="panel"><h2>🧶 Antes de começar: material e medidas</h2><p>Use o <b>mesmo fio do vestido</b> (algodão fino tex 295 a 400) e agulha <b>2,5 mm</b> para o conjuntinho ficar firme e combinando. Abreviaturas: <b>corr</b> = correntinha, <b>pb</b> = ponto baixo, <b>pa</b> = ponto alto, <b>pbx</b> = ponto baixíssimo, <b>pt(s)</b> = ponto(s), <b>carr.</b> = carreira.</p><ul><li><b>Recém-nascido:</b> sola do sapatinho 8 cm · faixinha ≈ 34 cm · touquinha 12 cm de altura.</li><li><b>3–6 meses:</b> sola 9,5 cm · faixinha ≈ 40–42 cm · touquinha ≈ 14 cm de altura.</li><li><b>6–12 meses:</b> sola 11 cm · faixinha ≈ 44–46 cm · touquinha 16 cm de altura.</li></ul><p>Meça a sola e a cabecinha com fita métrica antes de fechar: bebê cresce rápido e a medida manda mais que a idade.</p></div>'+
+  '<div class="panel"><h2>👟 Sapatinhos combinando</h2><p>Faça na mesma cor do vestido ou na cor de detalhe. Tamanhos: recém-nascido (sola 8 cm), 3–6 meses (9,5 cm), 6–12 meses (11 cm).</p>'+
  '<ol class="steps">'+
  '<li><b>Sola:</b> 12 corr (recém-nascido), 14 corr (3–6m) ou 16 corr (6–12m). Trabalhe em volta da correntinha: 1 carr. de pb com 3 pb em cada ponta; 1 carr. aumentando nas pontas até a sola medir o tamanho da tabela; 1 carr. reta. Confira medindo a sola com a fita.</li>'+
  '<li><b>Subida:</b> 1 carr. de pb pegando só na alça de trás (forma a beiradinha da sola) e mais 2 carreiras retas de pb em toda a volta.</li>'+
@@ -1576,30 +1584,29 @@ var BONUS_HTML={
  '<li><b>Conjunto vale mais:</b> vestido + sapatinho + faixinha pode custar 40–60% a mais que o vestido sozinho, com pouco fio extra.</li>'+
  '<li><b>Foto vende:</b> luz da janela, fundo neutro, peça aberta no manequim ou sobre tecido liso. Fotografe o detalhe (golinha, laço, aplicação) de perto.</li>'+
  '<li><b>Encomenda com sinal:</b> peça 50% na confirmação e 50% na entrega. Combine prazo por escrito, nem que seja no WhatsApp.</li>'+
- '<li><b>Não brigue por preço:</b> quem quer o mais barato não é sua cliente. Mostre o avesso bem acabado, o fio de qualidade e o cuidado — é isso que a mãe paga.</li></ul></div>'},
+ '<li><b>Não brigue por preço:</b> quem quer o mais barato não é sua cliente. Mostre o avesso bem acabado, o fio de qualidade e o cuidado — é isso que a mãe paga.</li></ul></div>'+
+  '<div class="panel"><h2>💬 Roteiros prontos para vender (copie e adapte)</h2>'+
+  '<h3>1) Responder pedido de orçamento</h3><p><i>"Oi, [nome]! Faço esse vestidinho sob encomenda, no tamanho e na cor que você escolher. Para [tamanho], ele fica R$ [preço da calculadora], já com a embalagem de presente. O prazo é de [X] dias após a confirmação. Quer que eu reserve sua vaga na agenda?"</i></p>'+
+  '<h3>2) Oferecer o conjunto (vende mais na mesma encomenda)</h3><p><i>"Se quiser, faço o conjuntinho combinando: vestidinho + sapatinho + faixinha na mesma cor. O conjunto fica R$ [preço do conjunto] e já vai na caixinha de presente, prontinho para entregar."</i></p>'+
+  '<h3>3) Pedir o sinal sem constrangimento</h3><p><i>"Para confirmar a encomenda e comprar o fio na cor escolhida, trabalho com 50% de sinal (R$ [metade]) e o restante na entrega. Assim que cair, já separo seu material e te mando foto do começo da peça."</i></p>'+
+  '<h3>4) Avisar que ficou pronto</h3><p><i>"[Nome], seu vestidinho ficou pronto! Olha a foto dele já embalado. Posso entregar [dia/horário] ou enviar pelo correio/transportadora — como prefere? O restante é R$ [valor]."</i></p>'+
+  '<div class="tip"><b>Regra de ouro:</b> preço, prazo, tamanho e cor sempre por escrito na conversa. É isso que evita mal-entendido e passa confiança de loja.</div></div>'},
 6:function(b){return bonusHead(b)+
- '<div class="panel"><h2>🤝 Você não faz crochê sozinha</h2>'+
- '<p>Travar numa receita acontece com todo mundo — a pala que não fecha a medida, o ponto que não aparece no gráfico, a dúvida se o tamanho vai vestir. No plano completo, você tem <b>suporte exclusivo</b> para pedir ajuda e um <b>grupo fechado só de alunas</b> para trocar ideias, mostrar suas peças e aprender com quem está fazendo os mesmos vestidinhos que você.</p>'+
- '<h3>Suporte exclusivo: como pedir ajuda do jeito certo</h3><ul>'+
- '<li><b>Foto da peça</b> onde você travou, de preferência na luz do dia, mostrando o ponto de perto;</li>'+
- '<li><b>Nome do vestidinho e o tamanho</b> que você está fazendo (ex.: Rosa de golinha, 6 meses);</li>'+
- '<li><b>O passo da receita</b> em que parou e o que aconteceu: sobrou ponto, faltou ponto, ficou apertado, ficou largo?</li>'+
- '<li>Com essas três informações, a resposta vem certeira — sem você precisar desmanchar a peça inteira.</li></ul>'+
- '<h3>Grupo exclusivo de alunas</h3><ul>'+
- '<li>Mostre o vestidinho que você terminou e receba o carinho de quem entende o trabalho que deu;</li>'+
- '<li>Tire dúvidas rápidas com outras alunas que já fizeram o mesmo modelo;</li>'+
- '<li>Troque ideias de cores, combinações e formas de vender suas peças;</li>'+
- '<li>Veja o que as outras alunas estão vendendo e se inspire para as suas encomendas.</li></ul>'+
- '<div class="groupbox"><h3 class="serif" style="color:var(--terra-d);font-size:1.2rem">Entrar no grupo de alunas</h3>'+
- '<p>O link de acesso ao grupo fechado ficará neste botão. Guarde esta tela: é por aqui que você entra.</p>'+
- '<button class="btn" aria-disabled="true" data-placeholder="1">Entrar no grupo exclusivo de alunas</button>'+
- '<p style="margin:12px 0 0;font-size:.85rem">Link do grupo em breve — este espaço está reservado para ele.</p></div>'+
- '<h3>Combinado do grupo, para todo mundo aproveitar</h3><ul>'+
- '<li><b>Respeito sempre:</b> cada aluna está num ritmo; dúvida nenhuma é boba.</li>'+
- '<li><b>Receitas ficam entre nós:</b> não compartilhe as receitas do aplicativo fora do grupo — é o que mantém o suporte e o grupo exclusivos para quem comprou.</li>'+
- '<li><b>Foto com capricho:</b> ao mostrar sua peça, conte o modelo, o tamanho e a cor do fio que usou. Sua foto pode ser a ajuda que outra aluna precisava.</li>'+
- '<li><b>Venda com ética:</b> pode mostrar suas peças à venda, sem spam e sem atravessar a encomenda de outra aluna.</li></ul>'+
- '<div class="tip"><b>Dica para aproveitar de verdade:</b> entre no grupo já se apresentando — seu nome, sua cidade e qual vestidinho você vai fazer primeiro. Quem se apresenta recebe ajuda mais rápido e faz amigas de crochê para a vida.</div></div>'}
+  '<div class="panel"><h2>🤝 Suporte + grupo de alunas: já já vai estar disponível</h2>'+
+  '<div class="groupbox"><h3 class="serif" style="color:var(--terra-d);font-size:1.25rem">⏳ Em breve — ainda não está no ar</h3>'+
+  '<p>O <b>suporte exclusivo</b> e o <b>grupo fechado de alunas</b> ainda estão sendo preparados e <b>já já vão estar disponíveis</b>. Por enquanto eles <b>não existem</b>: não há link de grupo nem canal de suporte abertos neste momento.</p>'+
+  '<p>Quando estiver pronto, o acesso vai aparecer <b>neste mesmo botão, aqui dentro do aplicativo</b> — é só voltar a esta tela. Você não precisa pagar nada a mais: este bônus já faz parte do seu plano completo.</p>'+
+  '<button class="btn" type="button" disabled aria-disabled="true">Em breve — suporte e grupo de alunas</button>'+
+  '<p style="margin:12px 0 0;font-size:.85rem">Botão reservado: ele será ativado quando o suporte e o grupo abrirem.</p></div>'+
+  '<h3>Enquanto isso, você já pode usar tudo o resto</h3><ul>'+
+  '<li>As <b>80 receitas</b> completas, parte por parte, no módulo principal;</li>'+
+  '<li>As <b>26 aulas em vídeo</b> e as 8 aulas guiadas do Bônus 1, para destravar qualquer ponto;</li>'+
+  '<li>Os Bônus 2 a 5: fornecedores, conjuntinho combinando, embalagem e a calculadora de preço.</li></ul>'+
+  '<h3>Quando abrir, vai funcionar assim</h3><ul>'+
+  '<li><b>Suporte:</b> para pedir ajuda, mande foto da peça onde travou, o nome do vestidinho, o tamanho e o passo da receita em que parou;</li>'+
+  '<li><b>Grupo de alunas:</b> espaço fechado só de quem comprou, para mostrar suas peças, trocar ideias de cores e tirar dúvidas rápidas com outras alunas;</li>'+
+  '<li><b>Combinado:</b> respeito sempre, receitas só entre alunas e nada de spam.</li></ul>'+
+  '<div class="tip"><b>Guarde esta tela:</b> assim que o suporte e o grupo estiverem disponíveis, o botão acima é ativado aqui mesmo. Obrigada pela paciência — estamos preparando tudo com capricho para você não fazer crochê sozinha. 🧶</div></div>'}
 };
 function calcUpdate(){
   var g=function(id){var el=document.getElementById(id);return el?parseFloat(String(el.value).replace(",","."))||0:0};
