@@ -184,12 +184,12 @@ function nums(r,s){
   carrCamisa:Math.round(s.camisa*0.9),carrShort:Math.round(s.short*0.9),botoes:5};
 }
 var BONUS=[
-{t:"Videoaulas de introdução",d:"Aulas guiadas em texto, do primeiro ponto ao acabamento.",img:BONUS_IMGS[0]},
+{t:"Videoaulas de introdução",d:"8 aulas guiadas, do primeiro ponto ao acabamento, com prática em cada uma.",img:BONUS_IMGS[0]},
 {t:"Lista de fornecedores",d:"Onde comprar fio, botões e elástico pagando bem.",img:BONUS_IMGS[1]},
 {t:"Peças combinando",d:"Chapéu, bolsa de praia e chinelo decorado no mesmo fio.",img:BONUS_IMGS[2]},
 {t:"Guia de Embalagem que Encanta",d:"A caixa, o cartão e o cheirinho que fazem a cliente voltar.",img:BONUS_IMGS[3]},
 {t:"Precificação sem prejuízo",d:"Calculadora pronta: fio, horas e margem viram preço.",img:BONUS_IMGS[4]},
-{t:"Suporte + Grupo de Alunas",d:"Tire dúvidas e mostre seus conjuntos prontos.",img:BONUS_IMGS[5]}];
+{t:"Suporte + Grupo de Alunas",d:"Em breve: já já vai estar disponível pra tirar dúvidas e mostrar seus conjuntos.",img:BONUS_IMGS[5]}];
 var state={view:"home",recipe:null,bonus:null,size:"M",q:"",cat:"todas",level:"todos"};
 var favs=[];try{favs=JSON.parse(localStorage.getItem("roupas-favs")||"[]")}catch(e){}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -304,16 +304,23 @@ function bonusHTML(i){
  var h=bonusHead(i);
  if(i===0){
   var aulas=[
-  ["Aula 1 — Conhecendo o fio e a agulha","Para roupa masculina de verão, o fio certo é algodão mercerizado: fresco, não pinica e segura o desenho. Comece com agulha 3,5 mm e fio de espessura média.","Segure o fio sem apertar: a tensão vem do dedo indicador, não da força da mão.","Faça 30 correntinhas soltinhas. Se a correntinha ficar dura, você está apertando demais.","Treine ponto baixo e ponto alto numa amostrinha de 10 cm antes de ir pra peça."],
-  ["Aula 2 — A amostra que evita prejuízo","A amostra de 16 pontos altos = 10 cm é a régua de todas as receitas. Cinco minutos aqui economizam um conjunto inteiro desmanchado.","Faça a amostra no desenho da receita, não só em ponto alto liso.","Meça o meio da amostra, nunca a borda.","Anote agulha e medida num papel e guarde com o fio."],
-  ["Aula 3 — Lendo a receita parte por parte","Cada receita tem 8 partes: amostra, costas, frentes, mangas, gola, cós, pernas e montagem. Faça uma parte por vez e confira a foto da parte antes de seguir.","Escolha o tamanho P, M, G ou GG no topo da receita: as contagens mudam sozinhas.","Confira a medida em cm ao final de cada parte, não só a contagem de pontos.","Travou numa parte? Volte ao quadrinho do passo: ele mostra o detalhe de perto."],
-  ["Aula 4 — Desenhos: listras, vazado e geométrico","Listra é troca de cor no fim da carreira; vazado é correntinha no lugar do ponto; geométrico é repetição de motivo. Os três nascem do ponto alto.","Na troca de cor, termine o último ponto já com a cor nova.","No vazado, conte as correntinhas em voz alta: é onde a conta se perde.","No geométrico, marque o começo de cada repetição com um marcador."],
-  ["Aula 5 — Cava, ombro e gola sem medo","A cava é só diminuição dos dois lados; o ombro é a parte reta que sobra; a gola nasce levantando pontos do decote. Nada de molde complicado.","Diminua sempre no mesmo ritmo dos dois lados pra peça não entortar.","Costure ombros antes de levantar a gola.","Prove a camisa antes de fechar as laterais: ajuste agora é fácil."],
-  ["Aula 6 — Short: cós, elástico e pernas","O short é um tubo que vira duas pernas. O elástico escondido no cós segura sem apertar e o cordão fecha o visual de praia.","Feche o círculo inicial sem torcer: confira duas vezes.","Passe o elástico com alfinete e costure as pontas sobrepostas.","Conte as carreiras das duas pernas: perna desigual aparece na foto."],
-  ["Aula 7 — Acabamento que vende","Ponta escondida, botão firme e vapor leve: é o acabamento que faz a cliente pagar o preço cheio e indicar pra amiga.","Esconda pontas pelo avesso, seguindo o caminho do ponto.","Deixe um pezinho de fio no botão pra camisa fechar sem repuxar.","Vapor a 10 cm, sem encostar o ferro na peça."],
-  ["Aula 8 — Fotografando pra vender","Foto boa vende antes da legenda. Fundo claro, luz de janela e o conjunto vestido ou bem esticado mostram o caimento de verdade.","Fotografe de manhã, perto de uma janela, sem flash.","Mostre a camisa fechada, aberta e um detalhe do ponto de perto.","Coloque o short ao lado da camisa: conjunto completo vende mais que peça solta."]];
-  h+='<section><div class="sec-head"><div><h2>Aulas guiadas</h2><p>Toque numa aula pra abrir. Faça na ordem, no seu ritmo.</p></div></div>'+
-  aulas.map(function(a){return '<details><summary>'+a[0]+'</summary><p>'+a[1]+'</p><ol><li>'+a[2]+'</li><li>'+a[3]+'</li><li>'+a[4]+'</li></ol></details>'}).join("")+'</section>';
+  ["Aula 1 — Conhecendo o fio e a agulha","Para roupa masculina de verão, o fio certo é algodão mercerizado: fresco, não pinica e segura o desenho. Comece com agulha 3,5 mm e fio de espessura média.","Segure o fio sem apertar: a tensão vem do dedo indicador, não da força da mão.","Faça 30 correntinhas soltinhas. Se a correntinha ficar dura, você está apertando demais.","Treine ponto baixo e ponto alto numa amostrinha de 10 cm antes de ir pra peça.","Prática: faça 3 fileiras de correntinha e 3 de ponto alto, tentando deixar todas do mesmo tamanho.","Erro comum: trocar de agulha no meio da peça. A tensão muda e a medida sai do lugar."],
+  ["Aula 2 — A amostra que evita prejuízo","A amostra de 16 pontos altos = 10 cm é a régua de todas as receitas. Cinco minutos aqui economizam um conjunto inteiro desmanchado.","Faça a amostra no desenho da receita, não só em ponto alto liso.","Meça o meio da amostra, nunca a borda.","Anote agulha e medida num papel e guarde com o fio.","Prática: meça sua amostra e anote quantos pontos você faz em 10 cm. Se deu mais de 16, suba meia numeração de agulha; se deu menos, desça.","Erro comum: pular a amostra porque a receita já traz a contagem. A contagem só vale com a tensão certa."],
+  ["Aula 3 — Lendo a receita parte por parte","Cada receita tem 8 partes: amostra, costas, frentes, mangas, gola, cós, pernas e montagem. Faça uma parte por vez e confira a foto da parte antes de seguir.","Escolha o tamanho P, M, G ou GG no topo da receita: as contagens mudam sozinhas.","Confira a medida em cm ao final de cada parte, não só a contagem de pontos.","Travou numa parte? Volte ao quadrinho do passo: ele mostra o detalhe de perto.","Prática: abra uma receita qualquer e leia as 8 partes inteiras antes de pegar na agulha, marcando onde entra cada cor.","Erro comum: começar pelo desenho bonito sem conferir o tamanho escolhido no topo."],
+  ["Aula 4 — Desenhos: listras, vazado e geométrico","Listra é troca de cor no fim da carreira; vazado é correntinha no lugar do ponto; geométrico é repetição de motivo. Os três nascem do ponto alto.","Na troca de cor, termine o último ponto já com a cor nova.","No vazado, conte as correntinhas em voz alta: é onde a conta se perde.","No geométrico, marque o começo de cada repetição com um marcador.","Prática: faça uma amostrinha de cada desenho com 24 pontos e 6 carreiras, e guarde as três pra comparar.","Erro comum: cortar o fio a cada troca de cor nas listras. Leve o fio pela lateral quando a listra volta logo."],
+  ["Aula 5 — Cava, ombro e gola sem medo","A cava é só diminuição dos dois lados; o ombro é a parte reta que sobra; a gola nasce levantando pontos do decote. Nada de molde complicado.","Diminua sempre no mesmo ritmo dos dois lados pra peça não entortar.","Costure ombros antes de levantar a gola.","Prove a camisa antes de fechar as laterais: ajuste agora é fácil.","Prática: conte os pontos dos dois ombros antes de costurar. Os dois lados precisam ter o mesmo número.","Erro comum: levantar ponto demais na gola e ela ficar ondulada. Levante 1 ponto por ponto de borda, sem forçar."],
+  ["Aula 6 — Short: cós, elástico e pernas","O short é um tubo que vira duas pernas. O elástico escondido no cós segura sem apertar e o cordão fecha o visual de praia.","Feche o círculo inicial sem torcer: confira duas vezes.","Passe o elástico com alfinete e costure as pontas sobrepostas.","Conte as carreiras das duas pernas: perna desigual aparece na foto.","Prática: meça o elástico na cintura de quem vai usar, tire 4 cm e só então corte.","Erro comum: fechar o cós antes de passar o elástico e ter que desmanchar."],
+  ["Aula 7 — Acabamento que vende","Ponta escondida, botão firme e vapor leve: é o acabamento que faz a cliente pagar o preço cheio e indicar pra amiga.","Esconda pontas pelo avesso, seguindo o caminho do ponto.","Deixe um pezinho de fio no botão pra camisa fechar sem repuxar.","Vapor a 10 cm, sem encostar o ferro na peça.","Prática: passe a mão pelo avesso inteiro procurando ponta solta antes de embalar.","Erro comum: cortar a ponta rente ao nó. Deixe pelo menos 5 cm escondidos no caminho do ponto."],
+  ["Aula 8 — Fotografando pra vender","Foto boa vende antes da legenda. Fundo claro, luz de janela e o conjunto vestido ou bem esticado mostram o caimento de verdade.","Fotografe de manhã, perto de uma janela, sem flash.","Mostre a camisa fechada, aberta e um detalhe do ponto de perto.","Coloque o short ao lado da camisa: conjunto completo vende mais que peça solta.","Prática: tire 5 fotos do mesmo conjunto (frente, costas, detalhe, short sozinho e conjunto dobrado) e escolha as 3 melhores.","Erro comum: foto escura ou com fundo bagunçado. O conjunto some e a cliente passa direto."]];
+  h+='<div class="panel"><h3>Como usar estas aulas</h3><p>São 8 aulas guiadas, na ordem. Toque numa aula pra abrir, faça a prática dela e só então passe pra próxima. Em uma tarde você sai do primeiro ponto pronta pra abrir a primeira receita.</p><p style="margin-top:8px"><b>Material pra começar:</b> fio de algodão mercerizado de espessura média (1 novelo claro pra treinar), agulha 3,5 mm, tesoura, agulha de tapeçaria, fita métrica e marcadores de ponto.</p></div>'+
+  '<section><div class="sec-head"><div><h2>Aulas guiadas</h2><p>Toque numa aula pra abrir. Faça na ordem, no seu ritmo.</p></div></div>'+
+  aulas.map(function(a){return '<details><summary>'+a[0]+'</summary><p>'+a[1]+'</p><ol><li>'+a[2]+'</li><li>'+a[3]+'</li><li>'+a[4]+'</li></ol><p style="margin-top:8px"><b>'+a[5]+'</b></p><p>'+a[6]+'</p></details>'}).join("")+'</section>'+
+  '<div class="panel"><h3>Checklist: pronta pra primeira receita?</h3>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> Minha amostra bate 16 pontos altos em 10 cm</label>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> Sei trocar de cor no fim da carreira sem deixar buraco</label>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> Sei diminuir dos dois lados no mesmo ritmo</label>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> Sei esconder ponta pelo avesso e pregar botão com pezinho</label>'+
+  '<p style="margin-top:8px">Marcou os quatro? Abra a aba de receitas, escolha um conjunto de listras simples e comece pelo tamanho M, que é o das contagens de referência.</p></div>';
  }
  if(i===1){
   h+='<div class="panel"><h3>Onde comprar pagando bem</h3><p>Não precisa de fornecedor secreto: precisa comprar do jeito certo. Compare sempre o preço por metro do fio, não o preço do novelo.</p><ul>'+
@@ -322,39 +329,76 @@ function bonusHTML(i){
   '<li><b>Marketplaces (Mercado Livre, Shopee, Amazon):</b> compare vendedores pelo preço por metro e pelo frete; compre de quem tem muitas vendas e avaliação alta.</li>'+
   '<li><b>Loja oficial das marcas de fio:</b> em época de promoção, o pacote sai mais barato que no varejo. Cadastre seu e-mail pra receber os avisos.</li>'+
   '<li><b>Botões e elástico:</b> lojas de aviamentos vendem botão de madeira/coco e elástico chato por pacote bem mais barato que por unidade.</li></ul></div>'+
-  '<div class="panel"><h3>O que comprar pra começar</h3><table><tr><th>Item</th><th>Quantidade pra 1 conjunto M</th></tr>'+
-  '<tr><td>Fio de algodão mercerizado cor principal</td><td>cerca de 1.400 m</td></tr><tr><td>Fio da cor de detalhe</td><td>cerca de 150 m</td></tr>'+
-  '<tr><td>Botões de madeira 18 mm</td><td>5 unidades</td></tr><tr><td>Elástico chato 3 cm</td><td>1 m</td></tr><tr><td>Cordão de algodão</td><td>1,5 m</td></tr></table>'+
-  '<p style="margin-top:10px">Dica: compre um novelo a mais da cor principal. Lote diferente muda o tom e aparece no meio da peça.</p></div>';
+  '<div class="panel"><h3>A conta que decide a compra: preço por metro</h3><p><b>Preço do novelo ÷ metros do novelo = preço por metro.</b> Exemplo: um novelo de 500 m por R$ 25 sai a 5 centavos o metro; outro de 300 m por R$ 18 sai a 6 centavos o metro. O novelo mais caro é o fio mais barato — e num conjunto de 1.400 m essa diferença vira R$ 14 de economia.</p><p style="margin-top:8px">Some o frete na conta antes de decidir: preço por metro com frete é o que sai do seu bolso.</p></div>'+
+  '<div class="panel"><h3>O que comprar, por tamanho do conjunto</h3><table><tr><th>Item</th><th>P</th><th>M</th><th>G</th><th>GG</th></tr>'+
+  '<tr><td>Fio cor principal (estimativa)</td><td>1.200 m</td><td>1.400 m</td><td>1.600 m</td><td>1.800 m</td></tr>'+
+  '<tr><td>Fio cor de detalhe</td><td colspan="4">cerca de 150 m em qualquer tamanho</td></tr>'+
+  '<tr><td>Botões de madeira 18 mm</td><td colspan="4">5 unidades</td></tr>'+
+  '<tr><td>Elástico chato 3 cm</td><td colspan="4">1 m</td></tr>'+
+  '<tr><td>Cordão de algodão</td><td colspan="4">1,5 m</td></tr></table>'+
+  '<p style="margin-top:10px">Dica: compre um novelo a mais da cor principal, do mesmo lote. Lote diferente muda o tom e aparece no meio da peça. Confira o número do lote na etiqueta de todos os novelos antes de pagar.</p></div>'+
+  '<div class="panel"><h3>Mensagem pronta pra pedir orçamento</h3><p>Copie, troque o que está entre colchetes e mande pro fornecedor:</p><p style="margin-top:8px;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:12px">Olá! Faço conjuntos de crochê pra vender e vou comprar fio toda semana. Preciso de fio de algodão mercerizado, espessura média, nas cores [bege e marrom]. Quanto sai o pacote fechado de cada cor, quantos metros vem em cada novelo e qual o prazo de entrega pra [sua cidade]? Comprando em quantidade toda semana, você consegue preço de atacado?</p></div>'+
+  '<div class="panel"><h3>Checklist antes de pagar</h3>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> Comparei o preço por metro, já com frete, em pelo menos 2 lugares</label>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> Todos os novelos da mesma cor são do mesmo lote</label>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> Comprei 1 novelo a mais da cor principal</label>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> O vendedor tem vendas e avaliações de verdade (compra online)</label>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> Anotei onde comprei, preço por metro e lote, pra repetir a compra</label>'+
+  '<p style="margin-top:8px"><b>Cuidado:</b> desconfie de preço muito abaixo de todo mundo pedindo pagamento fora da plataforma. Compre sempre dentro do marketplace ou pessoalmente.</p></div>';
  }
  if(i===2){
-  h+='<div class="panel"><h3>1. Chapéu de praia combinando</h3><p>Use o mesmo fio do conjunto, na cor principal com a faixa na cor de detalhe.</p><ol style="padding-left:20px">'+
-  '<li>Anel mágico com 12 pontos altos. Aumente 12 pontos por carreira até o topo medir 17 cm de diâmetro.</li>'+
-  '<li>Siga reto por 9 cm: essa é a copa. Prove na cabeça antes de começar a aba.</li>'+
-  '<li>Para a aba, aumente 12 pontos por carreira por 6 carreiras, trabalhando em ponto baixo bem firme.</li>'+
-  '<li>Faça a faixa com 3 carreiras na cor de detalhe e termine com uma carreira de ponto caranguejo.</li></ol></div>'+
-  '<div class="panel"><h3>2. Bolsa de praia no mesmo desenho</h3><p>A bolsa usa o desenho do conjunto e vira o par perfeito pra vender junto, aumentando o valor do pedido.</p><ol style="padding-left:20px">'+
-  '<li>Faça 41 correntinhas e trabalhe em círculo até a base medir 38 cm de largura.</li>'+
-  '<li>Suba as laterais no desenho do conjunto por 34 cm, sem aumentar.</li>'+
-  '<li>Faça duas alças de 60 correntinhas reforçadas com ponto baixo e costure bem presas.</li>'+
-  '<li>Forre com tecido de algodão se quiser carregar peso, e feche com um botão de madeira.</li></ol></div>'+
-  '<div class="panel"><h3>3. Chinelo decorado</h3><p>O detalhe que transforma o conjunto em look completo de praia — e custa pouquinho fio.</p><ol style="padding-left:20px">'+
-  '<li>Com a cor de detalhe, faça uma tirinha de ponto baixo do comprimento da tira do chinelo.</li>'+
-  '<li>Enrole a tirinha na tira do chinelo, costurando por baixo a cada volta pra não escorregar.</li>'+
-  '<li>Finalize com uma florzinha ou um nó de cordão no meio, combinando com o botão da camisa.</li>'+
-  '<li>Repita no outro pé contando as voltas: os dois lados precisam ficar iguais.</li></ol></div>';
+  h+='<div class="panel"><h3>Como usar este bônus</h3><p>As três peças usam o mesmo fio do conjunto: cor principal no corpo da peça e cor de detalhe no acabamento. Assim o cliente leva o look completo e você aumenta o valor do pedido sem aprender desenho novo. Medidas abaixo com agulha 3,5 mm e amostra de 16 pontos altos = 10 cm.</p></div>'+
+  '<div class="panel"><h3>1. Chapéu de praia combinando</h3><p><b>Material:</b> cerca de 180 m da cor principal e 40 m da cor de detalhe. <b>Tempo:</b> 2 a 3 horas. <b>Tamanho:</b> cabeça adulta média (circunferência de 56 a 58 cm).</p><ol style="padding-left:20px">'+
+  '<li>Anel mágico com 12 pontos altos. Feche com ponto baixíssimo.</li>'+
+  '<li>Aumente 12 pontos por carreira (2 pontos altos em cada ponto, distribuídos): carreira 2 = 24 pontos, 3 = 36, 4 = 48, 5 = 60, 6 = 72, 7 = 84. O topo deve medir cerca de 17 cm de diâmetro. Cabeça maior: faça mais uma carreira de aumento (96 pontos, 19 cm). Menor: pare nos 72 pontos.</li>'+
+  '<li>Siga reto, sem aumentar, por 8 carreiras de ponto alto: essa é a copa, com cerca de 9 cm de altura. Prove na cabeça antes de começar a aba — tem que entrar firme, sem apertar.</li>'+
+  '<li>Para a aba, troque pra ponto baixo bem firme e aumente 12 pontos por carreira por 6 carreiras (de 84 até 156 pontos). A aba fica com cerca de 6 cm de largura e não dobra fácil.</li>'+
+  '<li>Faça as 3 primeiras carreiras da aba na cor de detalhe, como faixa, e volte pra cor principal. Termine com uma carreira de ponto caranguejo em toda a volta.</li>'+
+  '<li>Esconda as pontas pelo avesso e passe vapor leve na aba, esticando com a mão pra ela assentar reta.</li></ol></div>'+
+  '<div class="panel"><h3>2. Bolsa de praia no mesmo desenho</h3><p><b>Material:</b> cerca de 450 m da cor principal e 60 m da cor de detalhe, 1 botão de madeira grande. <b>Tempo:</b> 4 a 6 horas. <b>Medida final:</b> cerca de 38 cm de largura por 34 cm de altura, sem contar as alças.</p><ol style="padding-left:20px">'+
+  '<li>Faça 41 correntinhas. Trabalhe ponto baixo em volta da correntinha, aumentando 3 pontos em cada ponta, e siga em voltas aumentando só nas pontas até a base medir cerca de 38 cm de largura por 14 cm de profundidade.</li>'+
+  '<li>Suba as laterais no mesmo desenho do conjunto (listra, vazado ou geométrico), sem aumentar, por 34 cm de altura. Confira a largura a cada 10 cm: ela não pode ir fechando.</li>'+
+  '<li>Faça 3 carreiras de ponto baixo na cor de detalhe pra firmar a boca da bolsa.</li>'+
+  '<li>Alças: faça duas tiras de 60 correntinhas (cerca de 38 cm cada), reforce com uma carreira de ponto baixo de ida e outra de volta. Costure cada ponta 8 cm pra dentro da lateral, com costura em X pra aguentar peso.</li>'+
+  '<li>Fecho: pregue o botão de madeira no centro de um lado e faça uma alcinha de 8 correntinhas do outro lado, na altura certa pra laçar no botão.</li>'+
+  '<li>Pra carregar peso, forre com tecido de algodão: corte um retângulo de 76 por 36 cm, dobre ao meio, costure as laterais e prenda por dentro da boca da bolsa com pontos invisíveis.</li></ol></div>'+
+  '<div class="panel"><h3>3. Chinelo decorado</h3><p><b>Material:</b> cerca de 60 m da cor de detalhe e um par de chinelos de borracha. <b>Tempo:</b> cerca de 40 minutos. <b>Tamanho:</b> qualquer número, porque você mede na tira do chinelo.</p><ol style="padding-left:20px">'+
+  '<li>Meça o comprimento da tira do chinelo com a fita métrica, contornando de um lado ao outro.</li>'+
+  '<li>Com a cor de detalhe, faça uma tirinha de ponto baixo com 2 cm de largura (cerca de 4 pontos) e o comprimento que você mediu, mais 2 cm de sobra.</li>'+
+  '<li>Enrole a tirinha na tira do chinelo, costurando por baixo a cada volta pra não escorregar. Conte as voltas e anote.</li>'+
+  '<li>Florzinha do meio: anel mágico, e repita 5 vezes — 3 correntinhas, 3 pontos altos dentro do anel, 3 correntinhas, ponto baixo no anel. Costure a flor no centro da tira, combinando com o botão da camisa.</li>'+
+  '<li>Repita no outro pé com o mesmo número de voltas: os dois lados precisam ficar iguais, senão aparece na foto.</li>'+
+  '<li>Confira se a tirinha não aperta o pé: prove o chinelo antes de entregar. Se apertar, desmanche uma volta.</li></ol>'+
+  '<p style="margin-top:8px"><b>Pra vender junto:</b> ofereça o conjunto completo (camisa + short + chapéu) e a bolsa como adicional. Use a calculadora do bônus de precificação somando as horas e o fio das peças combinando.</p></div>';
  }
  if(i===3){
-  h+='<div class="panel"><h3>A embalagem que faz a cliente voltar</h3><p>Quem recebe um conjunto bem embalado fotografa, posta e indica. Você não precisa gastar muito: precisa caprichar nos detalhes certos.</p><ul>'+
-  '<li><b>Dobre como loja:</b> camisa dobrada com os botões fechados e o short dobrado por cima, desenho aparecendo.</li>'+
-  '<li><b>Papel de seda:</b> envolva o conjunto num papel de seda claro antes de fechar a caixa ou o saquinho.</li>'+
-  '<li><b>Cartãozinho à mão:</b> um cartão com seu nome, um obrigada escrito à mão e as instruções de lavagem.</li>'+
-  '<li><b>Cheirinho leve:</b> um sachê perfumado pequeno dentro da caixa marca a entrega sem custo alto.</li>'+
-  '<li><b>Caixa ou saco kraft:</b> com um adesivo da sua marca e uma fitinha na cor do conjunto.</li></ul></div>'+
-  '<div class="panel"><h3>Cartão de cuidados (copie e imprima)</h3><p>“Seu conjunto foi feito à mão, ponto por ponto. Lave à mão com sabão neutro, sem torcer. Seque à sombra, esticado sobre uma toalha. Guarde dobrado, nunca pendurado. Obrigada por valorizar o feito à mão!”</p></div>';
+  h+='<div class="panel"><h3>A embalagem que faz a cliente voltar</h3><p>Quem recebe um conjunto bem embalado fotografa, posta e indica. Você não precisa gastar muito: precisa caprichar nos detalhes certos, sempre do mesmo jeito.</p></div>'+
+  '<div class="panel"><h3>Passo a passo da montagem</h3><ol style="padding-left:20px">'+
+  '<li><b>Confira a peça:</b> avesso sem ponta solta, botões firmes, vapor leve passado. Embalagem bonita não salva acabamento malfeito.</li>'+
+  '<li><b>Dobre como loja:</b> camisa dobrada com os botões fechados, desenho aparecendo, e o short dobrado por cima, alinhado com a camisa.</li>'+
+  '<li><b>Papel de seda:</b> envolva o conjunto num papel de seda claro, dobrando as pontas pra dentro como envelope.</li>'+
+  '<li><b>Cartão por cima:</b> coloque o cartão de agradecimento e cuidados sobre o papel de seda, pra ser a primeira coisa que a cliente vê ao abrir.</li>'+
+  '<li><b>Cheirinho leve:</b> um sachê perfumado pequeno dentro da caixa marca a entrega sem custo alto. Nunca borrife perfume direto na peça.</li>'+
+  '<li><b>Caixa ou saco kraft:</b> feche com um adesivo da sua marca e uma fitinha na cor de detalhe do conjunto.</li>'+
+  '<li><b>Por fora:</b> etiqueta com nome e endereço bem legíveis, e o seu contato no verso da caixa, caso a entrega volte.</li></ol></div>'+
+  '<div class="panel"><h3>Três níveis de embalagem</h3><table><tr><th>Nível</th><th>O que vai</th><th>Quando usar</th></tr>'+
+  '<tr><td>Econômica</td><td>Saco kraft, adesivo da marca, cartão de cuidados</td><td>Entrega na mão, cliente da cidade</td></tr>'+
+  '<tr><td>Padrão</td><td>Caixa kraft, papel de seda, cartão, sachê, fita</td><td>Envio pelo correio e primeira compra</td></tr>'+
+  '<tr><td>Premium</td><td>Caixa rígida, papel de seda, cartão escrito à mão, sachê e um mimo (florzinha de crochê ou chaveiro)</td><td>Conjunto completo com peças combinando e cliente que volta</td></tr></table>'+
+  '<p style="margin-top:8px">Some o custo da embalagem no preço usando o campo de embalagem da calculadora do bônus de precificação. Embalagem não sai do seu lucro.</p></div>'+
+  '<div class="panel"><h3>Textos prontos (copie e imprima)</h3><p><b>Cartão de agradecimento:</b></p><p style="margin:8px 0;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:12px">Obrigada pela compra! Seu conjunto foi feito à mão, ponto por ponto, pensando em você. Se gostou, me marque na foto usando — adoro ver minhas peças ganhando vida. Qualquer dúvida, é só chamar.</p>'+
+  '<p><b>Cartão de cuidados:</b></p><p style="margin:8px 0;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:12px">Seu conjunto foi feito à mão, ponto por ponto. Lave à mão com sabão neutro, sem torcer. Seque à sombra, esticado sobre uma toalha. Guarde dobrado, nunca pendurado. Obrigada por valorizar o feito à mão!</p>'+
+  '<p><b>Mensagem depois da entrega:</b></p><p style="margin:8px 0;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:12px">Oi! Vi que seu conjunto chegou. Serviu direitinho? Se puder, me manda uma foto usando — e se quiser o chapéu ou a bolsa combinando, faço no mesmo fio pra você.</p></div>'+
+  '<div class="panel"><h3>Checklist antes de fechar a caixa</h3>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> Peça conferida: pontas escondidas, botões firmes, tamanho certo</label>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> Dobrada com o desenho aparecendo, short por cima</label>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> Papel de seda, cartão e sachê dentro</label>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> Adesivo da marca e fita por fora</label>'+
+  '<label style="display:block;margin:6px 0"><input type="checkbox"> Etiqueta legível e foto da caixa pronta tirada pra postar</label></div>';
  }
  if(i===4){
-  h+='<div class="panel"><h3>Calculadora de preço</h3><p>Preencha com os seus números. O preço sugerido já considera material, seu tempo, embalagem, taxa da plataforma e sua margem.</p>'+
+  h+='<div class="panel"><h3>Calculadora de preço</h3><p>Preencha com os seus números. O preço sugerido já considera material, seu tempo, embalagem, taxa da plataforma e sua margem. Toque num atalho pra começar de um exemplo e ajuste os campos.</p>'+
+  '<p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-preset="45,8">Conjunto simples</button><button class="btn ghost" data-preset="65,13">Conjunto detalhado</button><button class="btn ghost" data-preset="85,16">Com peças combinando</button></p>'+
   '<div class="calc" style="margin-top:14px">'+
   '<label>Custo do fio e aviamentos (R$)<input id="c-fio" type="number" min="0" step="0.01" value="55"></label>'+
   '<label>Horas de trabalho<input id="c-horas" type="number" min="0" step="0.5" value="10"></label>'+
@@ -363,23 +407,56 @@ function bonusHTML(i){
   '<label>Taxa da plataforma (%)<input id="c-taxa" type="number" min="0" step="0.5" value="12"></label>'+
   '<label>Margem de lucro (%)<input id="c-margem" type="number" min="0" step="1" value="30"></label></div>'+
   '<div class="result" style="margin-top:16px"><span>Preço sugerido do conjunto</span><b id="c-total">R$ 0,00</b><span id="c-detalhe"></span></div>'+
-  '<p style="margin-top:12px">Se o preço parecer alto, não baixe sua hora: mostre melhor o valor (foto boa, embalagem caprichada, peça combinando). Quem compra feito à mão paga pelo capricho.</p></div>';
+  '<div id="c-break" style="margin-top:14px"></div>'+
+  '<p style="margin-top:12px">Se o preço parecer alto, não baixe sua hora: mostre melhor o valor (foto boa, embalagem caprichada, peça combinando). Quem compra feito à mão paga pelo capricho.</p></div>'+
+  '<div class="panel"><h3>Como o preço é montado</h3><ol style="padding-left:20px">'+
+  '<li><b>Material:</b> fio, botões, elástico e cordão que entraram na peça. Use o preço por metro do bônus de fornecedores.</li>'+
+  '<li><b>Seu tempo:</b> horas de trabalho vezes o valor da sua hora. Cronometre um conjunto inteiro uma vez e use esse tempo como referência.</li>'+
+  '<li><b>Embalagem e envio:</b> caixa, papel, cartão, sachê e o que você paga pra entregar.</li>'+
+  '<li><b>Margem:</b> é o lucro do negócio, separado do seu salário de artesã. É ela que paga fio de estoque, agulha nova e mês fraco.</li>'+
+  '<li><b>Taxa:</b> a plataforma desconta do preço final, por isso a calculadora divide pela taxa em vez de só somar — assim a taxa não come sua margem.</li></ol>'+
+  '<p style="margin-top:8px"><b>Preço mínimo:</b> é o valor que só cobre custo e taxa, sem lucro nenhum. Abaixo dele você paga pra trabalhar. Ele aparece no detalhamento da calculadora.</p></div>'+
+  '<div class="panel"><h3>Exemplos prontos (hora a R$ 15, taxa de 12%, margem de 30%)</h3><table><tr><th>Peça</th><th>Material</th><th>Horas</th><th>Preço sugerido</th></tr>'+
+  '<tr><td>Conjunto simples</td><td>R$ 45</td><td>8 h</td><td>R$ 258,52</td></tr>'+
+  '<tr><td>Conjunto detalhado</td><td>R$ 65</td><td>13 h</td><td>R$ 401,82</td></tr>'+
+  '<tr><td>Com peças combinando</td><td>R$ 85</td><td>16 h</td><td>R$ 502,27</td></tr></table>'+
+  '<p style="margin-top:8px">Exemplos pra você se orientar: o seu preço sai dos seus custos na calculadora acima. Arredonde o valor final pra terminar em ,90 na hora de anunciar.</p></div>';
  }
  if(i===5){
-  h+='<div class="panel"><h3>Suporte e grupo de alunas</h3><p>Travou numa parte da receita? Quer mostrar o conjunto pronto e trocar ideia com quem também faz e vende? É no grupo que isso acontece.</p>'+
-  '<ul><li>Tire dúvida de contagem, tamanho e desenho com foto da sua peça.</li><li>Mostre seus conjuntos prontos e receba opinião antes de anunciar.</li><li>Veja o que as outras alunas estão vendendo e em quais cores.</li></ul>'+
-  '<p style="margin-top:16px"><button class="btn" disabled>Entrar no grupo de alunas</button></p>'+
-  '<p style="margin-top:8px;font-size:.9rem;color:#7D5F4E">Botão reservado: o link do grupo entra aqui assim que for criado. Nenhum link inventado — quando estiver pronto, este botão passa a abrir o grupo de verdade.</p></div>';
+  h+='<div class="panel"><h3>Suporte + Grupo de Alunas — em breve</h3>'+
+  '<p style="font-size:1.05rem"><b>Esse bônus ainda não está no ar, mas já já vai estar disponível.</b> O suporte e o grupo de alunas estão sendo preparados e entram aqui, neste mesmo lugar, assim que estiverem prontos.</p>'+
+  '<p style="margin-top:10px">Por enquanto não existe link de grupo nem canal de suporte pra entrar — por isso o botão abaixo está desativado. Não é erro do seu aplicativo: é só aguardar a abertura.</p>'+
+  '<p style="margin-top:16px"><button class="btn" disabled>Grupo de alunas — em breve</button></p>'+
+  '<p style="margin-top:8px;font-size:.9rem;color:#7D5F4E">Botão reservado: quando o grupo abrir, este botão passa a abrir o grupo de verdade, sem você precisar pagar nada a mais por isso.</p></div>'+
+  '<div class="panel"><h3>O que vai ter quando abrir</h3><ul>'+
+  '<li>Espaço pra tirar dúvida de contagem, tamanho e desenho com foto da sua peça.</li>'+
+  '<li>Lugar pra mostrar seus conjuntos prontos e receber opinião antes de anunciar.</li>'+
+  '<li>Troca com outras alunas sobre o que está vendendo e em quais cores.</li></ul>'+
+  '<p style="margin-top:10px"><b>Enquanto isso:</b> comece pelas aulas guiadas do bônus 1, faça seu primeiro conjunto e anote as dúvidas que aparecerem. Quando o grupo abrir, você já chega com a peça na mão e a pergunta pronta.</p></div>';
  }
  return h;
 }
 function calcUpdate(){
  var v=function(id){return parseFloat((document.getElementById(id)||{}).value)||0};
- var base=v("c-fio")+v("c-horas")*v("c-hora")+v("c-emb");
- var total=base*(1+v("c-margem")/100)/(1-Math.min(v("c-taxa"),90)/100);
+ var fmt=function(n){return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})};
+ var material=v("c-fio"), mao=v("c-horas")*v("c-hora"), emb=v("c-emb");
+ var base=material+mao+emb;
+ var taxa=Math.min(v("c-taxa"),90)/100, margem=v("c-margem")/100;
+ var total=base*(1+margem)/(1-taxa);
+ var minimo=base/(1-taxa);
+ var lucro=base*margem;
+ var arredondado=Math.ceil(total-0.9)+0.9;
  var el=document.getElementById("c-total"); if(!el)return;
- el.textContent=total.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
- document.getElementById("c-detalhe").textContent="Custo total de "+base.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+" já com seu tempo pago.";
+ el.textContent=fmt(total);
+ document.getElementById("c-detalhe").textContent="Pra anunciar, arredonde pra "+fmt(arredondado)+".";
+ var br=document.getElementById("c-break");
+ if(br)br.innerHTML='<table><tr><th>Parte do preço</th><th>Valor</th></tr>'+
+ '<tr><td>Material (fio e aviamentos)</td><td>'+fmt(material)+'</td></tr>'+
+ '<tr><td>Seu tempo ('+v("c-horas")+' h × '+fmt(v("c-hora"))+')</td><td>'+fmt(mao)+'</td></tr>'+
+ '<tr><td>Embalagem e envio</td><td>'+fmt(emb)+'</td></tr>'+
+ '<tr><td><b>Custo total</b></td><td><b>'+fmt(base)+'</b></td></tr>'+
+ '<tr><td>Lucro (margem de '+v("c-margem")+'%)</td><td>'+fmt(lucro)+'</td></tr>'+
+ '<tr><td>Preço mínimo sem lucro (só custo + taxa)</td><td>'+fmt(minimo)+'</td></tr></table>';
 }
 function render(scroll){
  var app=document.getElementById("app"), h="";
@@ -397,6 +474,7 @@ function render(scroll){
  var q=document.getElementById("q");
  if(q)q.addEventListener("input",function(){state.q=q.value;var pos=q.selectionStart;render(false);var nq=document.getElementById("q");nq.focus();nq.setSelectionRange(pos,pos)});
  ["c-fio","c-horas","c-hora","c-emb","c-taxa","c-margem"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",calcUpdate)});
+ document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){var p=b.dataset.preset.split(",");document.getElementById("c-fio").value=p[0];document.getElementById("c-horas").value=p[1];calcUpdate()})});
  calcUpdate();
 }
 document.addEventListener("click",function(e){
