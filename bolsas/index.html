@@ -517,7 +517,15 @@ body.pop-open{overflow:hidden}
 @media(max-width:860px){.bonus-grid{grid-template-columns:1fr 1fr;gap:18px}}
 @media(max-width:480px){.bonus-grid{grid-template-columns:1fr 1fr;gap:18px}.bonus .bbody{padding:13px 14px 15px}.bonus h3{font-size:15px}.bonus p{font-size:12.5px}}
 </style>
-</head>
+<style>/* alinhamento infos abaixo do botão do hero */
+.hero .trust.trust-hero{display:grid!important;grid-template-columns:auto auto;justify-content:space-between;align-items:center;column-gap:12px;row-gap:9px;width:100%;margin-left:0;margin-right:0;text-align:left}
+.hero .trust.trust-hero>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;line-height:1.2}
+.hero .trust.trust-hero>span:nth-child(1){justify-self:start}
+.hero .trust.trust-hero>span:nth-child(2){justify-self:end}
+.hero .trust.trust-hero>span:nth-child(3){grid-column:1/-1;justify-self:center}
+.hero .trust.trust-hero svg{width:17px;height:17px;flex:none}
+@media(max-width:480px){.hero .trust.trust-hero{font-size:11.5px;column-gap:8px}.hero .trust.trust-hero svg{width:16px;height:16px}}
+</style></head>
 <body>
 
 <div class="topbar">
