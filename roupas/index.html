@@ -345,8 +345,8 @@ footer p{font-size:12.5px;line-height:1.7;color:var(--texto2);max-width:620px;ma
 
 <div class="topbar">
   <div class="wrap">
-    <span class="txt so-desktop">🔥 OFERTA ESPECIAL VÁLIDA SOMENTE HOJE—01/01/2027</span>
-    <span class="txt so-mobile">🔥 OFERTA ESPECIAL VÁLIDA SOMENTE HOJE—01/01/2027</span>
+    <span class="txt so-desktop" data-oferta-hoje>🔥 OFERTA ESPECIAL VÁLIDA SOMENTE HOJE—01/01/2027</span>
+    <span class="txt so-mobile" data-oferta-hoje>🔥 OFERTA ESPECIAL VÁLIDA SOMENTE HOJE—01/01/2027</span>
     <a class="btn" href="#planos">APROVEITAR</a>
   </div>
 </div>
@@ -789,6 +789,18 @@ footer p{font-size:12.5px;line-height:1.7;color:var(--texto2);max-width:620px;ma
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'){fechar(upgrade);fechar(saida);}
   });
+})();
+</script>
+<script>
+(function(){
+  function atualizarDataOferta(){
+    var data = new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date());
+    document.querySelectorAll('[data-oferta-hoje]').forEach(function(el){
+      el.textContent = '🔥 OFERTA ESPECIAL VÁLIDA SOMENTE HOJE—' + data;
+    });
+  }
+  atualizarDataOferta();
+  setInterval(atualizarDataOferta, 60000);
 })();
 </script>
 </body>
