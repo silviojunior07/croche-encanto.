@@ -534,11 +534,11 @@ body.pop-open{overflow:hidden}
 
 <div class="topbar">
   <div class="wrap">
-    <span>🔥 OFERTA ESPECIAL VÁLIDA SOMENTE HOJE—<span id="topbarDate">DD/MM/AAAA</span></span>
+    <span>🔥 OFERTA ESPECIAL VÁLIDA SOMENTE HOJE—<span id="topbarDate">01/01/2027</span></span>
     <a href="#planos">Aproveitar</a>
   </div>
 </div>
-<script>(function(){var el=document.getElementById("topbarDate");if(!el)return;try{el.textContent=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date());}catch(e){var d=new Date();el.textContent=String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();}})();</script>
+<script>(function(){var el=document.getElementById("topbarDate");if(!el)return;function atualizar(){try{el.textContent=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date());}catch(e){var d=new Date();el.textContent=String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();}}atualizar();setInterval(atualizar,60000);})();</script>
 
 <header class="logo">
   <div class="logo-lockup">
